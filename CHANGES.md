@@ -9,3 +9,6 @@
 - Migrated to MySQL 8 
 - Migrated to Java 11
 - Migrated to InnoDB
+
+# 1.4.1
+- Updated Log4j to 2.15.0 to fix CVE-2021-44228
