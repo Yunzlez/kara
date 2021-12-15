@@ -5,7 +5,7 @@
     <parent>
         <artifactId>kara</artifactId>
         <groupId>be.zlz</groupId>
-        <version>1.4.1</version>
+        <version>1.4.2</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -16,7 +16,7 @@
         <version.spring.boot>2.3.2.RELEASE</version.spring.boot>
         <version.spring>5.2.8.RELEASE</version.spring>
         <version.spring.integration>5.3.2.RELEASE</version.spring.integration>
-        <version.log4j>2.15.0</version.log4j>
+        <version.log4j>2.16.0</version.log4j>
         <version.slf4j>1.7.30</version.slf4j>
         <version.jackson>2.11.1</version.jackson>
         <version.guava>29.0-jre</version.guava>
