@@ -186,10 +186,10 @@ teapot
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/api/v1/bins/<UUID-1>/settings</span>:
-            <span>Request processing failed; nested exception is java.lang.IllegalArgumentException: No matching constant for [999]</span>
+            <span>Request processing failed: java.lang.IllegalArgumentException: No matching constant for [999]</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.IllegalArgumentException: No matching constant for [999]<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.IllegalArgumentException: No matching constant for [999]<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>

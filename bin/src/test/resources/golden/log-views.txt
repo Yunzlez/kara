@@ -358,12 +358,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>0</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>0</td>
                         </tr>
                         <tr>
                             <td>user-agent</td>
@@ -401,12 +401,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>15</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>15</td>
                         </tr>
                         <tr>
                             <td>content-type</td>
@@ -462,12 +462,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>5</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>5</td>
                         </tr>
                         <tr>
                             <td>content-type</td>
@@ -606,12 +606,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>0</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>0</td>
                         </tr>
                         <tr>
                             <td>user-agent</td>
@@ -649,12 +649,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>15</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>15</td>
                         </tr>
                         <tr>
                             <td>content-type</td>
@@ -710,12 +710,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>5</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>5</td>
                         </tr>
                         <tr>
                             <td>content-type</td>
@@ -826,6 +826,7 @@
 > GET /bin/<UUID-1>/log
 > accept: application/xml
 < 406
+< accept: text/html, application/json
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked

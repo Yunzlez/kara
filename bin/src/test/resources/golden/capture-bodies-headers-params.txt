@@ -72,10 +72,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement</span>
+            <span>Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xF0\x9F\x98\x80&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xF0\x9F\x98\x80&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -121,10 +121,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement</span>
+            <span>Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xE4\xBD\xA0\xE5\xA5\xBD&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xE4\xBD\xA0\xE5\xA5\xBD&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -212,10 +212,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
+            <span>Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -259,10 +259,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
+            <span>Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>

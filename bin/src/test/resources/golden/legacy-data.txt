@@ -759,6 +759,7 @@
 > GET /bin/legacy-bin/log/settings
 > accept: text/html
 < 406
+< accept: application/json
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked

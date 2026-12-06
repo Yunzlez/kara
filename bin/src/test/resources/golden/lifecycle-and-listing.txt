@@ -163,10 +163,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/api/v1/bins</span>:
-            <span>Request processing failed; nested exception is java.lang.IllegalArgumentException: Page index must not be less than zero</span>
+            <span>Request processing failed: java.lang.IllegalArgumentException: Page index must not be less than zero</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.IllegalArgumentException: Page index must not be less than zero<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.IllegalArgumentException: Page index must not be less than zero<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>

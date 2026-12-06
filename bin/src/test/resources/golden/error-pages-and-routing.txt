@@ -236,7 +236,6 @@
 ### HEAD on bins collection
 > HEAD /api/v1/bins
 < 200
-< content-length: 2
 < content-type: application/json
 < vary: Origin
 < vary: Access-Control-Request-Method
@@ -295,10 +294,13 @@
 
 ### trailing slash on home
 > GET //
-< 200
+< 404
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -308,20 +310,15 @@
     <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
     <link rel="stylesheet" type="text/css" href="/css/main.css"/>
 </head>
-<body>
+<body id="darkbody">
 <div class="ui inverted vertical masthead center aligned segment fullscreendiv">
     <div class="ui text container vcenter">
-        <img class="ui header" src="/img/Kara-light.svg">
-        <h2>Create a bin</h2>
-        <div class="ui huge primary button" id="createbin">Create <i class="right arrow icon"></i></div>
+        <img class="ui header" src="/img/404.svg" alt="error code">
+        <h2>'<span>//</span>' is not something I know about 😣</h2>
     </div>
+    
 </div>
-<div class="footer-container">
-    <a href="https://github.com/Yunzlez/kara" class="github-link">
-        <img src="/img/github.svg">
-    </a>
-    <span class="version">v1.4.3</span>
-</div>
+
 </body>
 <script
         src="https://code.jquery.com/jquery-3.2.1.min.js"

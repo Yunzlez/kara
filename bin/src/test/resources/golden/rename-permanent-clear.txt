@@ -137,10 +137,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/api/v1/bins/<UUID-2>/settings</span>:
-            <span>Request processing failed; nested exception is org.springframework.dao.DataIntegrityViolationException: could not execute statement; SQL [n/a]; constraint [bin.UK_jcbr94tda6vd4awhlwkqet9eb]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement</span>
+            <span>Request processing failed: org.springframework.dao.DataIntegrityViolationException: could not execute statement [Duplicate entry &#39;my-custom-bin&#39; for key &#39;bin.UK_jcbr94tda6vd4awhlwkqet9eb&#39;] [update bin set creation_date=?,last_request=?,name=?,reply_id=?,request_count=?,request_metric_id=? where id=?]; SQL [update bin set creation_date=?,last_request=?,name=?,reply_id=?,request_count=?,request_metric_id=? where id=?]; constraint [bin.UK_jcbr94tda6vd4awhlwkqet9eb]</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is org.springframework.dao.DataIntegrityViolationException: could not execute statement; SQL [n/a]; constraint [bin.UK_jcbr94tda6vd4awhlwkqet9eb]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.DataIntegrityViolationException: could not execute statement [Duplicate entry &#39;my-custom-bin&#39; for key &#39;bin.UK_jcbr94tda6vd4awhlwkqet9eb&#39;] [update bin set creation_date=?,last_request=?,name=?,reply_id=?,request_count=?,request_metric_id=? where id=?]; SQL [update bin set creation_date=?,last_request=?,name=?,reply_id=?,request_count=?,request_metric_id=? where id=?]; constraint [bin.UK_jcbr94tda6vd4awhlwkqet9eb]<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>

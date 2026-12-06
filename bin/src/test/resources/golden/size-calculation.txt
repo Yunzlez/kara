@@ -264,12 +264,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>90000</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>90000</td>
                         </tr>
                         <tr>
                             <td>content-type</td>
@@ -311,12 +311,12 @@
                             <th class="valuecolumn">Value</th>
                         </tr>
                         <tr>
-                            <td>content-length</td>
-                            <td>2000</td>
-                        </tr>
-                        <tr>
                             <td>host</td>
                             <td>localhost:<PORT></td>
+                        </tr>
+                        <tr>
+                            <td>content-length</td>
+                            <td>2000</td>
                         </tr>
                         <tr>
                             <td>content-type</td>
