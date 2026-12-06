@@ -1,6 +1,6 @@
 package be.zlz.kara.bin.domain;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 public class BinaryRequest {
@@ -10,6 +10,7 @@ public class BinaryRequest {
     private long id;
 
     @ManyToOne
+    @JoinColumn(name = "bin_id", foreignKey = @ForeignKey(name = "FKf5fg0n19ohs4sl32x7qftifow"))
     private Bin bin;
 
     @Lob

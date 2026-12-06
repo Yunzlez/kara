@@ -99,7 +99,7 @@
 < 200
 < accept-ranges: bytes
 < content-length: 24941
-< content-type: application/javascript
+< content-type: text/javascript
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -111,7 +111,7 @@
 < 200
 < accept-ranges: bytes
 < content-length: 2486
-< content-type: application/javascript
+< content-type: text/javascript
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers

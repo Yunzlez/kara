@@ -40,8 +40,8 @@
   "headers" : { },
   "customName" : "<UUID-1>",
   "config" : {
-    "isPermanent" : false,
-    "hasBinaryBody" : true
+    "hasBinaryBody" : true,
+    "isPermanent" : false
   },
   "permanent" : false
 }
@@ -79,8 +79,8 @@
     "body" : "AAEC/woN",
     "headers" : {
       "content-length" : "6",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/octet-stream",
+      "host" : "localhost:<PORT>",
       "user-agent" : "kara-characterization"
     },
     "protocol" : "HTTP/1.1",

@@ -33,8 +33,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "17",
-    "host" : "localhost:<PORT>",
     "content-type" : "text/plain; charset=utf-8",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization"
   }
 }
@@ -72,10 +72,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement</span>
+            <span>Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xF0\x9F\x98\x80&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xF0\x9F\x98\x80&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -121,10 +121,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement</span>
+            <span>Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xE4\xBD\xA0\xE5\xA5\xBD&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is org.springframework.orm.jpa.JpaSystemException: could not execute statement; nested exception is org.hibernate.exception.GenericJDBCException: could not execute statement<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: org.springframework.orm.jpa.JpaSystemException: could not execute statement [Incorrect string value: &#39;\xE4\xBD\xA0\xE5\xA5\xBD&#39; for column &#39;body&#39; at row 1] [insert into request (bin_id,body,method,mqtt,protocol,request_time) values (?,?,?,?,?,?)]<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -153,8 +153,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "7",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/x-www-form-urlencoded",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization"
   }
 }
@@ -212,10 +212,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
+            <span>Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -259,10 +259,10 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/bin/<UUID-1></span>:
-            <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
+            <span>Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
         </div>
         <div class="content stacktrace">
-            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
+            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
         </div>
     </div>
 </div>
@@ -290,9 +290,9 @@
   "code" : "OK",
   "mimeType" : "application/json",
   "headers" : {
+    "accept" : "text/html,application/json;q=0.9",
     "content-length" : "0",
     "host" : "localhost:<PORT>",
-    "accept" : "text/html,application/json;q=0.9",
     "user-agent" : "kara-characterization",
     "x-mixed-case" : "Value"
   }
@@ -312,8 +312,8 @@
   "requestCounts" : {
     "total" : 5,
     "counts" : {
-      "POST" : 3,
-      "GET" : 2
+      "GET" : 2,
+      "POST" : 3
     }
   },
   "inbound" : {
@@ -345,8 +345,8 @@
     "body" : "héllo wörld €",
     "headers" : {
       "content-length" : "17",
-      "host" : "localhost:<PORT>",
       "content-type" : "text/plain; charset=utf-8",
+      "host" : "localhost:<PORT>",
       "user-agent" : "kara-characterization"
     },
     "protocol" : "HTTP/1.1",
@@ -359,8 +359,8 @@
     "body" : "a=1&b=2",
     "headers" : {
       "content-length" : "7",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/x-www-form-urlencoded",
+      "host" : "localhost:<PORT>",
       "user-agent" : "kara-characterization"
     },
     "protocol" : "HTTP/1.1",
@@ -374,8 +374,8 @@
     "headers" : {
       "content-length" : "0",
       "host" : "localhost:<PORT>",
-      "x-keep" : "yes",
-      "user-agent" : "kara-characterization"
+      "user-agent" : "kara-characterization",
+      "x-keep" : "yes"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : { },
@@ -386,11 +386,11 @@
     "requestTime" : "<TIMESTAMP>",
     "body" : "",
     "headers" : {
+      "accept" : "text/html,application/json;q=0.9",
       "content-length" : "0",
       "host" : "localhost:<PORT>",
-      "x-mixed-case" : "Value",
-      "accept" : "text/html,application/json;q=0.9",
-      "user-agent" : "kara-characterization"
+      "user-agent" : "kara-characterization",
+      "x-mixed-case" : "Value"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : { },

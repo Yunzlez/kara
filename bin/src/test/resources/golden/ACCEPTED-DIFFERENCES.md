@@ -25,5 +25,26 @@ golden file was re-recorded; `git log -p` on a golden file shows the exact chang
 
 The stack frames themselves are elided in the golden files (they differ per library version); the exception line is kept.
 
+## 1.5.0 (Spring Boot 3.5.16, Spring 6.2, Hibernate 6.6, Tomcat 10.1, Jackson 2.21, Connector/J 9.7.0, Flyway 11.20.3)
+
+Compared with the 1.4.4 goldens. The database schema (columns, indexes, 11 foreign keys incl. their names), the stored
+enum ordinals, rows written by 1.4.x, JSON bodies and property order, the cleanup task, websocket frames and MQTT in/out
+are all identical. What changed:
+
+| Golden files | Change | Why it is acceptable |
+|---|---|---|
+| error pages in `capture-bodies-headers-params`, `rename-permanent-clear`, `settings-custom-reply`, `lifecycle-and-listing` | The exception line says `jakarta.servlet.ServletException: Request processing failed: <cause>` instead of `NestedServletException: Request processing failed; nested exception is <cause>`; Hibernate/Spring Data messages now carry the SQL error and statement (e.g. `Duplicate entry ... for key ...`) | Wording of exceptions in Spring 6 / Hibernate 6. Statuses and pages are unchanged. |
+| `html-settings-form`, `legacy-data`, `log-views` | A 406 response now carries an `Accept:` header listing the supported types | Spring 6.2 adds it. `GET /bin/{uuid}/log/settings` still answers 406 for `Accept: text/html`, as in 1.4.x. The *order* of the listed types (for example `text/html, application/json` vs `application/json, text/html`) is not guaranteed: it follows handler registration order, which can differ between JVMs and builds, so the tests compare the list sorted. |
+| `pages-and-static` | `.js` files are served as `text/javascript` instead of `application/javascript` | Tomcat 10.1 / Spring 6 MIME mapping (RFC 9239). |
+| `error-pages-and-routing` | `HEAD /api/v1/bins` no longer has a `Content-Length` header | Spring 6 no longer computes it for HEAD. |
+| `error-pages-and-routing` | `GET //` (a double slash) is a 404 page; it served the home page before | Tomcat 10.1 no longer collapses `//` in the path. Not a URL anything links to. |
+| `log-views`, `size-calculation` | The rows of the request header table on the HTML log page are listed in a different order | They come from a `HashMap`; Hibernate 6 fills it differently. The set of headers is identical, the JSON views are unaffected. |
+
+Deliberately kept the same on 1.5.0 (these would otherwise have changed with the framework upgrade):
+* trailing slashes still match (`/api/v1/bins/`): `WebConfig` re-enables `setUseTrailingSlashMatch`, which Spring 6 turned off;
+* `Request.method` and `Reply.code` are still stored as the Spring 5 enum ordinals (`HttpMethodConverter`, `HttpStatusConverter`), and `method` is still serialised as a plain name even though `HttpMethod` is no longer an enum;
+* the JSON property order of `BinDto` (`@JsonPropertyOrder`), because `-parameters` (required by Spring 6.1+) would put constructor properties first;
+* `ddl-auto=update` behaves as in Hibernate 5: it only adds what is missing and never changes the type or length of an existing column (Hibernate 6 would turn e.g. `text` into `varchar(255)`, which truncates data). This is done by `KaraMySQLDialect`, so it holds for any column in any production schema; the mappings additionally pin `reply.body`, `request.body`, `request_query_params.query_params` and `bin_config.config_key` for fresh databases, and the Hibernate 5 foreign key names so no second set of constraints is added.
+
 Everything else (all responses, database contents, schema, stored enum ordinals, cleanup task results, websocket
 frames) is identical to 1.4.3.

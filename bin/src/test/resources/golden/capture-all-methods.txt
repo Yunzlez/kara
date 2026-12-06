@@ -14,8 +14,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -41,8 +41,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -68,8 +68,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "12",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -96,8 +96,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "14",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -123,8 +123,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "11",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -151,8 +151,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "13",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -177,8 +177,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -204,8 +204,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization",
     "x-custom" : "abc"
   },
@@ -266,7 +266,7 @@
 < access-control-allow-methods: GET,POST,PUT,DELETE,PATCH
 < access-control-allow-origin: *
 < access-control-max-age: 1800
-< allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+< allow: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT
 < content-length: 0
 < vary: Origin
 < vary: Access-Control-Request-Method
@@ -289,8 +289,8 @@
     "total" : 8,
     "counts" : {
       "DELETE" : 2,
-      "POST" : 2,
       "GET" : 2,
+      "POST" : 2,
       "PUT" : 2
     }
   },
@@ -310,10 +310,10 @@
     "body" : "",
     "headers" : {
       "content-length" : "0",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -328,10 +328,10 @@
     "body" : "",
     "headers" : {
       "content-length" : "0",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -345,10 +345,10 @@
     "body" : "{\"m\":\"POST\"}",
     "headers" : {
       "content-length" : "12",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -363,10 +363,10 @@
     "body" : "{\"api\":\"POST\"}",
     "headers" : {
       "content-length" : "14",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -380,10 +380,10 @@
     "body" : "{\"m\":\"PUT\"}",
     "headers" : {
       "content-length" : "11",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -398,10 +398,10 @@
     "body" : "{\"api\":\"PUT\"}",
     "headers" : {
       "content-length" : "13",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -415,10 +415,10 @@
     "body" : "",
     "headers" : {
       "content-length" : "0",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -433,10 +433,10 @@
     "body" : "",
     "headers" : {
       "content-length" : "0",
-      "host" : "localhost:<PORT>",
       "content-type" : "application/json",
-      "x-custom" : "abc",
-      "user-agent" : "kara-characterization"
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization",
+      "x-custom" : "abc"
     },
     "protocol" : "HTTP/1.1",
     "queryParams" : {
@@ -461,10 +461,10 @@
   "body" : "",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -477,10 +477,10 @@
   "body" : "",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -492,10 +492,10 @@
   "body" : "",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -508,10 +508,10 @@
   "body" : "",
   "headers" : {
     "content-length" : "0",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -523,10 +523,10 @@
   "body" : "{\"api\":\"POST\"}",
   "headers" : {
     "content-length" : "14",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -538,10 +538,10 @@
   "body" : "{\"m\":\"POST\"}",
   "headers" : {
     "content-length" : "12",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -554,10 +554,10 @@
   "body" : "{\"api\":\"PUT\"}",
   "headers" : {
     "content-length" : "13",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {
@@ -569,10 +569,10 @@
   "body" : "{\"m\":\"PUT\"}",
   "headers" : {
     "content-length" : "11",
-    "host" : "localhost:<PORT>",
     "content-type" : "application/json",
-    "x-custom" : "abc",
-    "user-agent" : "kara-characterization"
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
   },
   "protocol" : "HTTP/1.1",
   "queryParams" : {

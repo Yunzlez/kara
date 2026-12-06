@@ -1,9 +1,11 @@
 package be.zlz.kara.bin.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import org.springframework.http.HttpMethod;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -15,17 +17,19 @@ public class Request {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @Convert(converter = HttpMethodConverter.class)
     private HttpMethod method;
 
     @Temporal(TemporalType.TIMESTAMP)
     private Date requestTime;
 
     @Lob
-    @Column(length = 100000, columnDefinition = "TEXT")
+    @Column(length = 100000, columnDefinition = "LONGTEXT") // matches the Flyway schema; Hibernate 6 would otherwise shrink it to text
     private String body;
 
     @ElementCollection(targetClass = String.class)
     @MapKeyClass(String.class)
+    @CollectionTable(name = "request_headers", joinColumns = @JoinColumn(name = "request_id", foreignKey = @ForeignKey(name = "FKc9wymaidy6sgqif8bo5qsch5u")))
     @Column(name="headers", length = 1000, columnDefinition = "TEXT")
     private Map<String, String> headers;
 
@@ -33,9 +37,12 @@ public class Request {
 
     @ElementCollection(targetClass = String.class)
     @MapKeyClass(String.class)
+    @CollectionTable(name = "request_query_params", joinColumns = @JoinColumn(name = "request_id", foreignKey = @ForeignKey(name = "FKaayt0oyc79ti5akoj5uhy8cri")))
+    @Column(name = "query_params", columnDefinition = "text") // production has text here; Hibernate 6 would shrink it to varchar(255)
     private Map<String, String> queryParams;
 
     @ManyToOne
+    @JoinColumn(name = "bin_id", foreignKey = @ForeignKey(name = "FK9acuxqw13ffbi1bqrs8axshga"))
     @JsonIgnore
     private Bin bin;
 
@@ -83,6 +90,7 @@ public class Request {
         this.protocol = protocol;
     }
 
+    @JsonSerialize(using = ToStringSerializer.class) // HttpMethod is a class since Spring 6, keep the JSON as the plain name
     public HttpMethod getMethod() {
         return method;
     }

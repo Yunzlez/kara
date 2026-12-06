@@ -122,11 +122,19 @@ public class Transcript {
         out.append("< ").append(resp.status).append('\n');
         resp.headers.forEach((k, vs) -> {
             if (!DROPPED_HEADERS.contains(k)) {
-                vs.forEach(v -> out.append("< ").append(k).append(": ").append(v).append('\n'));
+                // Allow (HashSet) and the Accept sent with a 406 (handler registration order, differs per JVM) are unordered lists
+                vs.forEach(v -> out.append("< ").append(k).append(": ")
+                        .append(k.equals("allow") || k.equals("accept") ? sortedList(v) : v).append('\n'));
             }
         });
         out.append("<\n");
         out.append(opaqueBody ? opaque(resp.body) : canonicalBody(resp)).append("\n\n");
+    }
+
+    private static String sortedList(String commaSeparated) {
+        String[] parts = commaSeparated.split(",\\s*");
+        Arrays.sort(parts);
+        return String.join(", ", parts);
     }
 
     private String opaque(String body) {
@@ -147,7 +155,7 @@ public class Transcript {
         String ct = resp.header("content-type");
         if (ct != null && ct.contains("json") && (trimmed.startsWith("{") || trimmed.startsWith("["))) {
             try {
-                JsonNode tree = PRETTY.readTree(trimmed);
+                JsonNode tree = sortMapKeys(PRETTY.readTree(trimmed), false);
                 sortRequestArrays(tree);
                 return PRETTY.writeValueAsString(tree);
             } catch (Exception ignored) {
@@ -161,6 +169,30 @@ public class Transcript {
      * request_time only has second precision in MySQL, so requests created within the same second come back in an
      * unspecified order. Sort them to keep the transcript stable.
      */
+    private static final Set<String> UNORDERED_MAPS = Set.of("headers", "queryParams", "cookies", "counts", "config");
+
+    /** Header / param maps come out of a HashMap, so their key order is not part of the contract. */
+    private JsonNode sortMapKeys(JsonNode node, boolean inMap) {
+        if (node.isObject()) {
+            ObjectNode out = ((ObjectNode) node).objectNode();
+            List<String> names = new ArrayList<>();
+            node.fieldNames().forEachRemaining(names::add);
+            if (inMap) {
+                Collections.sort(names);
+            }
+            for (String name : names) {
+                out.set(name, sortMapKeys(node.get(name), UNORDERED_MAPS.contains(name)));
+            }
+            return out;
+        }
+        if (node.isArray()) {
+            ArrayNode out = ((ArrayNode) node).arrayNode();
+            node.forEach(n -> out.add(sortMapKeys(n, false)));
+            return out;
+        }
+        return node;
+    }
+
     private void sortRequestArrays(JsonNode node) {
         if (node.isArray()) {
             ArrayNode arr = (ArrayNode) node;

@@ -16,14 +16,14 @@ must not change by accident.
   bin settings / custom replies / rename / permanent / clear, JSON + HTML log views and paging, static pages, `/code` and
   `/delay`, error pages and routing edge cases (trailing slash, suffixes, CORS), STOMP websocket broadcast, the database
   schema, stored enum ordinals, the cleanup task (expiry, compaction, orphans) and size calculation.
-* Not covered: a live MQTT broker (MQTT is disabled; only the DB side of an MQTT message is tested).
+* MQTT against a real broker (`MqttCharacterizationTest`) runs only when `KARA_TEST_MQTT_URL` is set, for example `tcp://127.0.0.1:1883`. Without it only the database side of an MQTT message is tested.
 
 ## Running
 
 The schema `kara` is **dropped and recreated on every run**, so only ever use a throw-away database on localhost.
 Without `KARA_TEST_DB_URL` the tests are skipped.
 
-    bin/src/test/run-characterization.sh           # starts a MySQL 8 container with docker, runs the tests, removes it
+    bin/src/test/run-characterization.sh           # starts MySQL (9.7, or KARA_TEST_MYSQL=8.4 ...) and Mosquitto with docker, runs the tests, removes them
 
 or against your own throw-away MySQL:
 

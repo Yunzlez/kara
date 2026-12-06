@@ -46,3 +46,13 @@
 - Added characterization tests (bin/src/test, see README there) that pin down the behaviour of 1.4.3
 - Fixed the 500 error page: the stack trace block no longer fails to render with Thymeleaf 3.0.12+ (it was cut off since 1.4.2)
 - Fixed the error controller: errors on POST/PUT/DELETE/PATCH requests now show the 500 page instead of an empty 405, and opening /error directly shows the 404 page instead of throwing
+
+
+# 1.5.0
+- Stage 2 of the upgrade: Spring Boot 3.5.16 (Spring 6.2, Hibernate 6.6, Tomcat 10.1, Jackson 2.21, Spring Integration 6.5), Java 17
+- javax.* -> jakarta.*
+- MySQL Connector/J 9.7.0 and Flyway 11.20.3 for MySQL 9.7. Flyway only logs a warning for MySQL versions newer than 9.4 (the newest it was tested with, in every release up to 13.x)
+- Log4j: log4j-slf4j2-impl (SLF4J 2)
+- Hibernate 6 keeps working on existing databases: `ddl-auto=update` only adds missing tables, columns and constraints, as in Hibernate 5. A custom dialect (`KaraMySQLDialect`) stops Hibernate 6 from changing the type or length of columns that already exist (it would otherwise e.g. turn `text` into `varchar(255)` and truncate data), and foreign key names of the 1.4.x schema are pinned in the entity mappings so no duplicate constraints are added; request method and reply status are still stored as the old enum ordinals
+- Trailing slash matching kept for all routes; JSON property order kept
+- Characterization tests: legacy-data test, MQTT broker test, MySQL 9.7 in the helper script (see bin/src/test/README.md and golden/ACCEPTED-DIFFERENCES.md for what differs from 1.4.x)
