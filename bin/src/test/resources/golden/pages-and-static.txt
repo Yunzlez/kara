@@ -26,12 +26,12 @@
     <a href="https://github.com/Yunzlez/kara" class="github-link">
         <img src="/img/github.svg">
     </a>
-    <span class="version">v1.4.3</span>
+    <span class="version">v1.6.0</span>
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -66,7 +66,7 @@
 </head>
 <body>
 <redoc spec-url='/openapi.yml'></redoc>
-<script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"> </script>
+<script src="https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js"> </script>
 </body>
 </html>
 
@@ -76,9 +76,6 @@
 < accept-ranges: bytes
 < content-length: 8681
 < content-type: application/octet-stream
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 8681 bytes, sha256=f4668c5b92c9a3eb56019e842b0151aae899b1b1b90989bac3f65a1103af7e2f>
 
@@ -86,25 +83,19 @@
 > GET /css/main.css
 < 200
 < accept-ranges: bytes
-< content-length: 2299
+< content-length: 3333
 < content-type: text/css
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
-<opaque body: 2299 bytes, sha256=2c4422c1226a747e162bbbb29f8ff4398b762b50d54ed1db049d60645f4bdbf7>
+<opaque body: 3333 bytes, sha256=d0ce47564e995d24dc53c7d1a64e31a944f47e645c1a64d38d9d3528ed8e1c4e>
 
 ### main.js
 > GET /js/main.js
 < 200
 < accept-ranges: bytes
-< content-length: 24941
+< content-length: 25319
 < content-type: text/javascript
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
-<opaque body: 24941 bytes, sha256=5931b026740bf3aca03302cdcdf67f491f7d863fb1b7f68645db2e0ddd6a6a70>
+<opaque body: 25319 bytes, sha256=a934f13ba084af2a39bdf1d0300b8497e95481f6a3d4537d4e3630c7c09b10ec>
 
 ### websockets.js
 > GET /js/websockets.js
@@ -112,9 +103,6 @@
 < accept-ranges: bytes
 < content-length: 2486
 < content-type: text/javascript
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 2486 bytes, sha256=120085abc4bff5cd8c49e0fd3250ddd79aa6cd23274346fb2fccf87edebf9c72>
 
@@ -124,9 +112,6 @@
 < accept-ranges: bytes
 < content-length: 279678
 < content-type: image/x-icon
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 617185 bytes, sha256=24affc92ad3f20e585bd6a54e3899677d3389308bbe737c0cc61349e7e17da9f>
 
@@ -137,9 +122,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -160,8 +142,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>

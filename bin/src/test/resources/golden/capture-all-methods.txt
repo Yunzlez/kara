@@ -277,8 +277,8 @@
 ### log after all
 > GET /api/v1/bins/<UUID-1>/logs?limit=100
 < 200
+< content-length: 2755
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -449,8 +449,8 @@
 ### log after all, requests endpoint
 > GET /api/v1/bins/<UUID-1>/requests?limit=100
 < 200
+< content-length: 2239
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers

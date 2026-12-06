@@ -5,9 +5,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -28,8 +25,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -42,9 +39,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -65,8 +59,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -79,9 +73,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -102,8 +93,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -136,8 +127,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -181,8 +172,8 @@
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -226,8 +217,8 @@
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -236,6 +227,7 @@
 ### HEAD on bins collection
 > HEAD /api/v1/bins
 < 200
+< content-length: 2
 < content-type: application/json
 < vary: Origin
 < vary: Access-Control-Request-Method
@@ -264,8 +256,8 @@
 > origin: http://example.org
 < 200
 < access-control-allow-origin: *
+< content-length: 2
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -275,8 +267,8 @@
 ### trailing slash on collection
 > GET /api/v1/bins/
 < 200
+< content-length: 2
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -288,7 +280,7 @@
 < 302
 < content-language: en-US
 < content-length: 0
-< location: http://localhost:<PORT>/bin/<UUID-1>/log
+< location: /bin/<UUID-1>/log
 <
 
 
@@ -298,9 +290,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -321,8 +310,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -334,9 +323,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -357,8 +343,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -367,8 +353,8 @@
 ### matrix style param
 > GET /api/v1/bins;x=1
 < 200
+< content-length: 92
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -410,9 +396,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -433,8 +416,8 @@
 
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -482,7 +465,7 @@
 </head>
 <body>
 <redoc spec-url='/openapi.yml'></redoc>
-<script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"> </script>
+<script src="https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js"> </script>
 </body>
 </html>
 

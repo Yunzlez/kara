@@ -14,15 +14,15 @@
 < 302
 < content-language: en-US
 < content-length: 0
-< location: http://localhost:<PORT>/bin/<UUID-2>/log
+< location: /bin/<UUID-2>/log
 <
 
 
 ### list bins
 > GET /api/v1/bins
 < 200
+< content-length: 183
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -44,8 +44,8 @@
 ### list bins page 0 limit 1
 > GET /api/v1/bins?page=0&limit=1
 < 200
+< content-length: 92
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -61,8 +61,8 @@
 ### list bins page 1 limit 1
 > GET /api/v1/bins?page=1&limit=1
 < 200
+< content-length: 92
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -78,8 +78,8 @@
 ### list bins limit 0 (falls back to max page size)
 > GET /api/v1/bins?limit=0
 < 200
+< content-length: 183
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -101,8 +101,8 @@
 ### list bins limit above max page size
 > GET /api/v1/bins?limit=500
 < 200
+< content-length: 183
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -124,8 +124,8 @@
 ### list bins page beyond the end
 > GET /api/v1/bins?page=9
 < 200
+< content-length: 2
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -172,8 +172,8 @@
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -219,8 +219,8 @@
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>

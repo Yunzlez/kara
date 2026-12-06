@@ -50,8 +50,8 @@
 ### new name works
 > GET /api/v1/bins/my-custom-bin/logs
 < 200
+< content-length: 492
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -146,8 +146,8 @@
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -169,8 +169,8 @@
 ### logs after permanent
 > GET /api/v1/bins/my-custom-bin/logs
 < 200
+< content-length: 492
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -235,8 +235,8 @@
 ### logs after clear
 > GET /api/v1/bins/my-custom-bin/logs
 < 200
+< content-length: 252
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -275,15 +275,15 @@
 < 302
 < content-language: en-US
 < content-length: 0
-< location: http://localhost:<PORT>/bin/my-custom-bin/log
+< location: /bin/my-custom-bin/log
 <
 
 
 ### logs after legacy clear
 > GET /api/v1/bins/my-custom-bin/logs
 < 200
+< content-length: 252
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers

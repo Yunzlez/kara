@@ -57,3 +57,10 @@
 - Trailing slash matching kept for all routes; JSON property order kept
 - Characterization tests: legacy-data test, MQTT broker test, MySQL 9.7 in the helper script (see bin/src/test/README.md and golden/ACCEPTED-DIFFERENCES.md for what differs from 1.4.x)
 - Frontend: version on the home page now says 1.5.0 (it still said 1.4.3); jQuery 3.7.1 (was 3.2.1 / 3.5.1, both with known XSS issues), SockJS 1.6.1, Mustache 4.2.0, clipboard.js 2.0.11, and the API docs page pins Redoc 2.5.4 instead of the floating `redoc@next`. Semantic UI 2.2.12 replaced by Fomantic UI 2.9.4 (fonts are now bundled instead of loaded from Google Fonts; a few CSS rules in main.css keep the accordion and input layout as it was), highlight.js 9.12.0 by a 11.12.0 build with the same two languages (javascript, json). stomp.js 2.3.3 is unchanged
+
+# 1.6.0
+- Spring Boot 4.2.0 (Spring Framework 7.1, Hibernate 7.4, Jackson 3, Tomcat 11, Spring Integration 7.2), Java 21 (build and Docker image), Guava 33.8.0, commons-lang3 3.22.0, compiler plugin 3.16.0, surefire 3.6.1
+- Behaviour kept as in 1.5.0: JSON output, trailing slash matching, lower case header names, no CHECK constraints, add-only `ddl-auto=update`, MQTT and Flyway (see bin/src/test/resources/golden/ACCEPTED-DIFFERENCES.md for the few HTTP-level differences: `Content-Length` instead of chunked, relative `Location` on redirects, no `Vary` header on non-CORS requests)
+- Settings page: the Add/Remove header buttons now work on bins that already have headers (Add did nothing, and new rows could overwrite an existing one)
+- Eclipse Paho MQTT client stays at 1.2.5, the latest release
+

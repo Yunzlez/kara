@@ -62,7 +62,7 @@
 > body: hi
 < 201
 < content-length: 5
-< content-type: ignored
+< content-type: text/xml
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -74,7 +74,7 @@
 > GET /api/v1/bins/<UUID-1>
 < 201
 < content-length: 5
-< content-type: ignored
+< content-type: text/xml
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -195,8 +195,8 @@ teapot
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -257,8 +257,8 @@ teapot
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
@@ -307,8 +307,8 @@ teapot
 </div>
 </body>
 <script
-        src="https://code.jquery.com/jquery-3.2.1.min.js"
-        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
         crossorigin="anonymous"></script>
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>

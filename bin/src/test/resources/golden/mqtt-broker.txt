@@ -48,8 +48,8 @@ null
 ### logs show the mqtt request
 > GET /api/v1/bins/<UUID-1>/logs?limit=10
 < 200
+< content-length: 1222
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers

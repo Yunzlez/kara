@@ -48,3 +48,27 @@ Deliberately kept the same on 1.5.0 (these would otherwise have changed with the
 
 Everything else (all responses, database contents, schema, stored enum ordinals, cleanup task results, websocket
 frames) is identical to 1.4.3.
+
+## 1.6.0 (Spring Boot 4.2.0, Spring 7.1, Hibernate 7.4, Tomcat 11, Jackson 3.1, Java 21)
+
+Compared with the 1.5.0 goldens (which were re-recorded for 1.6.0; the differences below are the whole diff apart from the
+frontend library updates that came in with 1.5.0+, see the `CHANGES.md` entry: jQuery, SockJS, Mustache, Redoc, the new
+version number and static file sizes). The database schema (including constraint names and no CHECK constraints), stored
+enum ordinals, rows written by older versions, JSON bodies (property names, order, date format `+00:00`), stored header
+names (lower case), websocket frames, MQTT in/out and the cleanup task are identical.
+
+| Golden files | Change | Why it is acceptable |
+|---|---|---|
+| most files with HTTP transcripts | Responses of the REST endpoints carry `Content-Length` where they used `Transfer-Encoding: chunked` | Spring 7 / Jackson 3 write JSON into a buffer before sending. Same bytes. |
+| files with a redirect (`lifecycle-and-listing`, `rename-permanent-clear`, ...) | `Location: /bin/<uuid>/log` instead of `Location: http://host:port/bin/<uuid>/log` | Servlet 6.1 (Tomcat 11) no longer turns redirects into absolute URLs. Relative references are valid (RFC 9110) and every browser/HTTP client resolves them; the REST API already used relative `Location` headers. |
+| almost all | The `Vary: Origin` / `Vary: Access-Control-Request-*` response headers are gone for requests without an `Origin` header | Spring 7 only adds them for CORS requests. |
+| `settings-custom-reply` | A custom reply header `Content-Type: ignored` (not a media type) no longer makes the response `Content-Type: ignored`; the mime type of the reply is used | Spring 7 refuses to write a response whose Content-Type cannot be parsed (it was a 500 error page first). A *valid* `Content-Type` custom header still overrides the mime type, as before. |
+| `html-settings-form` | One empty `<div>` less on the settings page | Template fix for the add-header button on bins that already have headers. |
+
+Deliberately kept the same on 1.6.0 (these would otherwise have changed with the framework upgrade):
+* trailing slashes still match: Spring 7 removed the option, so `WebConfig` strips one trailing slash in a servlet filter (`//` stays a 404);
+* request header names are stored in lower case (Tomcat 11 reports them as the client sent them);
+* the JSON property names and order, and UTC dates written as `+00:00` (Jackson 3 changed the defaults); the websocket messages use the same mapper;
+* no `CHECK` constraints on `reply.code` / `request.method` (Hibernate 7 would add them; they would reject rows written with the Spring 5 ordinals);
+* `RequestMetric.counts` is fetched with a separate select: Hibernate 7 dropped all but one entry when it joined the collection through the circular `Bin`/`RequestMetric` relation;
+* Flyway and Spring Integration (MQTT) need their own starters on Boot 4; without them no migration ran and the MQTT handler was not wired.

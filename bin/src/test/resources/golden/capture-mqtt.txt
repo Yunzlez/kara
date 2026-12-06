@@ -4,8 +4,8 @@ unknown bin returns null: true
 ### logs
 > GET /api/v1/bins/<UUID-1>/logs
 < 200
+< content-length: 542
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
