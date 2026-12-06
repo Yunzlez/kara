@@ -38,6 +38,7 @@ public class Request {
     @ElementCollection(targetClass = String.class)
     @MapKeyClass(String.class)
     @CollectionTable(name = "request_query_params", joinColumns = @JoinColumn(name = "request_id", foreignKey = @ForeignKey(name = "FKaayt0oyc79ti5akoj5uhy8cri")))
+    @Column(name = "query_params", columnDefinition = "text") // production has text here; Hibernate 6 would shrink it to varchar(255)
     private Map<String, String> queryParams;
 
     @ManyToOne

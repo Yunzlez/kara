@@ -44,7 +44,7 @@ Deliberately kept the same on 1.5.0 (these would otherwise have changed with the
 * trailing slashes still match (`/api/v1/bins/`): `WebConfig` re-enables `setUseTrailingSlashMatch`, which Spring 6 turned off;
 * `Request.method` and `Reply.code` are still stored as the Spring 5 enum ordinals (`HttpMethodConverter`, `HttpStatusConverter`), and `method` is still serialised as a plain name even though `HttpMethod` is no longer an enum;
 * the JSON property order of `BinDto` (`@JsonPropertyOrder`), because `-parameters` (required by Spring 6.1+) would put constructor properties first;
-* `ddl-auto=update` no longer shrinks `reply.body` (text), `request.body` (longtext) or `bin_config.config_key` (varchar(64)) to Hibernate 6's defaults, and does not add a second set of foreign keys: the mappings pin the column types and the Hibernate 5 constraint names.
+* `ddl-auto=update` behaves as in Hibernate 5: it only adds what is missing and never changes the type or length of an existing column (Hibernate 6 would turn e.g. `text` into `varchar(255)`, which truncates data). This is done by `KaraMySQLDialect`, so it holds for any column in any production schema; the mappings additionally pin `reply.body`, `request.body`, `request_query_params.query_params` and `bin_config.config_key` for fresh databases, and the Hibernate 5 foreign key names so no second set of constraints is added.
 
 Everything else (all responses, database contents, schema, stored enum ordinals, cleanup task results, websocket
 frames) is identical to 1.4.3.
