@@ -136,7 +136,7 @@
 > GET /api/v1/bins?page=-1
 < 500
 < content-language: en-US
-< content-length: 967
+< content-length: 966
 < content-type: text/html;charset=UTF-8
 < vary: Origin
 < vary: Access-Control-Request-Method
@@ -163,7 +163,7 @@
         <div class="title">
             <i class="dropdown icon"></i>
             Error handling request to <span>/api/v1/bins</span>:
-            <span>Request processing failed; nested exception is java.lang.IllegalArgumentException: Page index must not be less than zero!</span>
+            <span>Request processing failed; nested exception is java.lang.IllegalArgumentException: Page index must not be less than zero</span>
         </div>
         <div class="content stacktrace">
             
