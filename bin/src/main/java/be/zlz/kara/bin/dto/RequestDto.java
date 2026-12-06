@@ -1,9 +1,10 @@
 package be.zlz.kara.bin.dto;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import be.zlz.kara.bin.domain.Request;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import tools.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.ser.std.ToStringSerializer;
 import org.springframework.http.HttpMethod;
 
 import java.util.Collections;
@@ -11,6 +12,7 @@ import java.util.Date;
 import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({"method", "requestTime", "body", "headers", "protocol", "queryParams"}) // Jackson 3 no longer orders properties like fields; keep the output of earlier versions
 public class RequestDto {
 
     private HttpMethod method;

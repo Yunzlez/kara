@@ -7,7 +7,7 @@ import org.hibernate.engine.jdbc.dialect.spi.DialectResolutionInfo;
 import org.hibernate.mapping.Table;
 import org.hibernate.tool.schema.extract.spi.TableInformation;
 import org.hibernate.tool.schema.internal.StandardTableMigrator;
-import org.hibernate.tool.schema.internal.TableMigrator;
+import org.hibernate.tool.schema.spi.TableMigrator;
 
 import java.util.Arrays;
 
@@ -24,6 +24,21 @@ public class KaraMySQLDialect extends MySQLDialect {
 
     public KaraMySQLDialect(DialectResolutionInfo info) {
         super(info);
+    }
+
+    /**
+     * Hibernate 7 adds {@code CHECK} constraints for enum-typed columns. {@code reply.code} and {@code request.method}
+     * hold the frozen Spring 5 ordinals (see the converters), which are not the ordinals of the current enums, so such a
+     * constraint would reject rows written by older versions. No version before 1.6 had them either.
+     */
+    @Override
+    public boolean supportsColumnCheck() {
+        return false;
+    }
+
+    @Override
+    public boolean supportsTableCheck() {
+        return false;
     }
 
     @Override

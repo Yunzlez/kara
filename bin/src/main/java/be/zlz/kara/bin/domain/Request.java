@@ -1,8 +1,9 @@
 package be.zlz.kara.bin.domain;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import tools.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.ser.std.ToStringSerializer;
 import org.springframework.http.HttpMethod;
 
 import jakarta.persistence.*;
@@ -11,6 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Entity
+@JsonPropertyOrder({"id", "method", "requestTime", "body", "headers", "protocol", "queryParams", "mqtt"}) // Jackson 3 no longer orders properties like fields; keep the output of earlier versions
 public class Request {
 
     @Id
