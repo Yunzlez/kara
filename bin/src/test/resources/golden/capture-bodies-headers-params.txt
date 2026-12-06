@@ -113,8 +113,8 @@
 > GET /bin/<UUID-1>?x=1&x=2&y=a%20b&z=
 < 500
 < content-language: en-US
-< content-length: 998
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -143,14 +143,25 @@
             <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
         </div>
         <div class="content stacktrace">
-            
+            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### query param without value
 > GET /bin/<UUID-1>?flag
 < 500
 < content-language: en-US
-< content-length: 998
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -179,7 +190,18 @@
             <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
         </div>
         <div class="content stacktrace">
-            
+            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1<br />&lt;stack frames elided&gt;</p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### duplicate and mixed case headers
 > GET /bin/<UUID-1>

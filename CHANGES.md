@@ -44,3 +44,4 @@
   of latin1 bytes), which garbles existing and new data. 8.0.28 is the last release that behaves like 8.0.25 and is
   therefore pinned. Moving to a current driver needs a decision about the table character set (planned for 1.5).
 - Added characterization tests (bin/src/test, see README there) that pin down the behaviour of 1.4.3
+- Fixed the 500 error page: the stack trace block no longer fails to render with Thymeleaf 3.0.12+ (it was cut off since 1.4.2)

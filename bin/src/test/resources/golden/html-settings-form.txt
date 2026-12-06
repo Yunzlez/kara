@@ -3,8 +3,8 @@
 > accept: text/html
 < 406
 < content-language: en-US
-< content-length: 888
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -30,7 +30,18 @@
             <span></span>
         </div>
         <div class="content stacktrace">
-            
+            <p></p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### settings page (json accept)
 > GET /bin/<UUID-1>/log/settings
@@ -306,8 +317,8 @@
 > accept: text/html
 < 406
 < content-language: en-US
-< content-length: 859
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -333,7 +344,18 @@
             <span></span>
         </div>
         <div class="content stacktrace">
-            
+            <p></p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### save form
 > POST /bin/<UUID-1>/log/settings
@@ -352,8 +374,8 @@
 > accept: text/html
 < 406
 < content-language: en-US
-< content-length: 888
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -379,7 +401,18 @@
             <span></span>
         </div>
         <div class="content stacktrace">
-            
+            <p></p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### request gets the form reply
 > GET /bin/<UUID-1>
@@ -410,8 +443,8 @@ form body
 > accept: text/html
 < 406
 < content-language: en-US
-< content-length: 867
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -437,7 +470,18 @@ form body
             <span></span>
         </div>
         <div class="content stacktrace">
-            
+            <p></p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### charts stub
 > GET /bin/renamed-by-form/log/charts

@@ -25,7 +25,7 @@
             <span th:text="${message}"></span>
         </div>
         <div class="content stacktrace">
-            <p th:utext="${#strings.replace( #strings.escapeXml( stacktrace ),T(java.lang.System).getProperty('line.separator'),'&lt;br /&gt;')}"></p>
+            <p th:utext="${#strings.replace( #strings.escapeXml( stacktrace ),'&#10;','&lt;br /&gt;')}"></p>
         </div>
     </div>
 </div>

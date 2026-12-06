@@ -114,8 +114,8 @@
 > accept: text/html
 < 500
 < content-language: en-US
-< content-length: 1069
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -141,7 +141,18 @@
             <span>Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke &quot;Object.toString()&quot; because the return value of &quot;javax.servlet.http.HttpServletRequest.getAttribute(String)&quot; is null</span>
         </div>
         <div class="content stacktrace">
-            
+            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke &quot;Object.toString()&quot; because the return value of &quot;javax.servlet.http.HttpServletRequest.getAttribute(String)&quot; is null<br />&lt;stack frames elided&gt;</p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### 405 on bins collection
 > PUT /api/v1/bins

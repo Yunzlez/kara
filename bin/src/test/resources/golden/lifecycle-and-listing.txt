@@ -136,8 +136,8 @@
 > GET /api/v1/bins?page=-1
 < 500
 < content-language: en-US
-< content-length: 966
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -166,14 +166,25 @@
             <span>Request processing failed; nested exception is java.lang.IllegalArgumentException: Page index must not be less than zero</span>
         </div>
         <div class="content stacktrace">
-            
+            <p>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.IllegalArgumentException: Page index must not be less than zero<br />&lt;stack frames elided&gt;</p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### list bins non numeric page
 > GET /api/v1/bins?page=abc
 < 400
 < content-language: en-US
-< content-length: 846
 < content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -202,7 +213,18 @@
             <span></span>
         </div>
         <div class="content stacktrace">
-            
+            <p></p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
 
 ### db: bins
 sql: select id, request_count from bin order by id

@@ -196,6 +196,10 @@ public class Transcript {
         s = TS_ISO.matcher(s).replaceAll("<TIMESTAMP>");
         s = TS_SQL.matcher(s).replaceAll("<TIMESTAMP>");
         s = DATE_ONLY.matcher(s).replaceAll("<DATE>");
+        // stack traces differ between library / JDK versions: keep the exception line, elide the frames
+        s = Pattern.compile("(<div class=\"content stacktrace\">\\s*<p>)(.*?)(<br />.*?)?(</p>)", Pattern.DOTALL)
+                .matcher(s).replaceAll(m -> Matcher.quoteReplacement(
+                        m.group(1) + m.group(2) + (m.group(3) != null ? "<br />&lt;stack frames elided&gt;" : "") + m.group(4)));
         // long runs of one character (size / limit tests) would bloat the golden files; keep the count
         Matcher runs = Pattern.compile("(.)\\1{99,}", Pattern.DOTALL).matcher(s);
         StringBuilder compact = new StringBuilder();
