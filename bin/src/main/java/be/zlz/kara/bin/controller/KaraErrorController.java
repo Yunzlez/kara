@@ -34,7 +34,6 @@ public class KaraErrorController implements ErrorController {
         return "kara-error";
     }
 
-    @Override
     public String getErrorPath() {
         return "/error";
     }

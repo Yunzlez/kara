@@ -28,3 +28,13 @@
 # 1.4.3
 - Updated Log4j to 2.17.0 to fix CVE-2021-45105
 - Updated Lang3 to 3.12.0
+
+# 1.4.4
+- Stage 1 of the upgrade: dependency and Java upgrades only, no functional changes
+- Java 11 -> 17 (build target and Docker image)
+- Spring Boot 2.7.18, Spring 5.3.39, Spring Integration 5.5.20, Hibernate 5.6.15, Thymeleaf 3.0.15
+- Imported Spring Boot/Framework BOMs; pinned Tomcat 9.0.124 and snakeyaml 1.33
+- Updated Log4j 2.25.6, slf4j 1.7.36, Jackson 2.13.5, Flyway 8.5.13, Guava 33.4.8, Lang3 3.20.0
+- MySQL connector moved to com.mysql:mysql-connector-j 8.4.0
+- Fixed compilation against Boot 2.5+ (removed @Override on ErrorController.getErrorPath)
+- Fixed Dockerfile (Java 17 JRE, correct jar name)
