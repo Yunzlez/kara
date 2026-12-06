@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.springframework.http.HttpStatus;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Map;
 
 @Entity
@@ -16,18 +16,22 @@ public class Reply {
     @JsonIgnore
     private long id;
 
+    @Convert(converter = HttpStatusConverter.class)
     private HttpStatus code;
 
     private String mimeType;
 
+    @Column(columnDefinition = "text") // matches the Flyway schema; Hibernate 6 would otherwise shrink it to varchar(255)
     private String body;
 
     @ElementCollection(targetClass = String.class)
     @MapKeyClass(String.class)
+    @CollectionTable(name = "reply_cookies", joinColumns = @JoinColumn(name = "reply_id", foreignKey = @ForeignKey(name = "FK5lh959yx5u681trm1axkjcaqu")))
     private Map<String, String> cookies;
 
     @ElementCollection(targetClass = String.class)
     @MapKeyClass(String.class)
+    @CollectionTable(name = "reply_headers", joinColumns = @JoinColumn(name = "reply_id", foreignKey = @ForeignKey(name = "FKsj284pm93gbalgy8il98x8dqj")))
     private Map<String, String> headers;
 
     @JsonIgnore

@@ -2,7 +2,7 @@ package be.zlz.kara.bin.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.*;
 
 @Entity
@@ -28,14 +28,18 @@ public class Bin {
     private List<BinaryRequest> binaryRequests;
 
     @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "reply_id", foreignKey = @ForeignKey(name = "FKoei190vbxjw4bpy5fjb6pyr5n"))
     private Reply reply;
 
     @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "request_metric_id", foreignKey = @ForeignKey(name = "FKsuhjsedoxrvx2m0ogjaby2rs1"))
     @JsonIgnore
     private RequestMetric requestMetric;
 
     @ElementCollection(targetClass = Boolean.class)
     @MapKeyClass(String.class)
+    @MapKeyColumn(name = "config_key", length = 64)
+    @CollectionTable(name = "bin_config", joinColumns = @JoinColumn(name = "bin_id", foreignKey = @ForeignKey(name = "FKiphtge5lfy3eqhy7pvxcpqnx8")))
     private Map<String, Boolean> config;
 
     private int requestCount;

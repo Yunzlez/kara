@@ -2,10 +2,13 @@ package be.zlz.kara.bin.dto;
 
 import be.zlz.kara.bin.domain.Request;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.util.Collections;
 import java.util.List;
 
+// Fixed order: since -parameters is on, Jackson would otherwise put the constructor order first
+@JsonPropertyOrder({"binName", "requestCounts", "inbound", "page", "limit", "totalPages", "totalBodySize", "requests"})
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BinDto {
 

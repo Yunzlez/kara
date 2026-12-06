@@ -2,6 +2,8 @@ package be.zlz.kara.bin.dto;
 
 import be.zlz.kara.bin.domain.Request;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import org.springframework.http.HttpMethod;
 
 import java.util.Collections;
@@ -32,6 +34,7 @@ public class RequestDto {
         this.queryParams = queryParams;
     }
 
+    @JsonSerialize(using = ToStringSerializer.class) // HttpMethod is a class since Spring 6, keep the JSON as the plain name
     public HttpMethod getMethod() {
         return method;
     }

@@ -1,6 +1,6 @@
 package be.zlz.kara.bin.domain;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -12,10 +12,12 @@ public class RequestMetric {
     private long id;
 
     @OneToOne
+    @JoinColumn(name = "bin_id", foreignKey = @ForeignKey(name = "FK1m4gb0ajjg5vqsw68yrgkro2n"))
     private Bin bin;
 
     @ElementCollection(targetClass = Integer.class, fetch = FetchType.EAGER)
     @MapKeyClass(String.class)
+    @CollectionTable(name = "request_metric_counts", joinColumns = @JoinColumn(name = "request_metric_id", foreignKey = @ForeignKey(name = "FK8cw8ffr54eqe5ikkp0li2y7py")))
     private Map<String, Integer> counts;
 
     public RequestMetric(){
