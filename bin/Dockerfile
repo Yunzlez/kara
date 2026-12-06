@@ -1,11 +1,11 @@
-FROM openjdk:8-jdk-alpine
+FROM eclipse-temurin:17-jre-alpine
 
 #ENV DATABASE_URI="mysql"
 #ENV DATABASE_NAME="kara"
 #ENV DATABASE_USR="kara"
 #ENV DATABASE_PWD="kara"
 
-COPY target/kara-bin-1.3.0.jar /opt/kara.jar
+COPY target/kara-bin-1.4.4.jar /opt/kara.jar
 
 EXPOSE 3400:3400
 

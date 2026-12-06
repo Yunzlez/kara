@@ -1,0 +1,98 @@
+### enable binary
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"config":{"hasBinaryBody":true}}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### binary post
+> POST /bin/<UUID-1>
+> content-type: application/octet-stream
+> body: <6 raw bytes>
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### settings
+> GET /api/v1/bins/<UUID-1>/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 200,
+  "mimeType" : "text/plain",
+  "body" : "",
+  "headers" : { },
+  "customName" : "<UUID-1>",
+  "config" : {
+    "isPermanent" : false,
+    "hasBinaryBody" : true
+  },
+  "permanent" : false
+}
+
+### logs
+> GET /api/v1/bins/<UUID-1>/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "<UUID-1>",
+  "requestCounts" : {
+    "total" : 1,
+    "counts" : {
+      "POST" : 1
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/<UUID-1>",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/<UUID-1>"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 1,
+  "totalBodySize" : "8.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "AAEC/woN",
+    "headers" : {
+      "content-length" : "6",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/octet-stream",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : { },
+    "mqtt" : false
+  } ]
+}
+
+### db: bin_config
+sql: select bin_id, config_key, config from bin_config order by bin_id, config_key
+bin_id | config_key | config
+1 | hasBinaryBody | true
+1 | isPermanent | false
+(2 rows)
+

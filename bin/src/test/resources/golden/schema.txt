@@ -1,0 +1,131 @@
+### flyway history
+sql: select version, description, type, script, success from flyway_schema_history order by installed_rank
+version | description | type | script | success
+1 | init | SQL | V1__init.sql | true
+2 | binconfig | SQL | V2__binconfig.sql | true
+3 | additional indexes | SQL | V3__additional_indexes.sql | true
+4 | InnoDB migration | SQL | V4__InnoDB_migration.sql | true
+(4 rows)
+
+### tables
+sql: select table_name, engine, table_collation from information_schema.tables where table_schema='kara' order by table_name
+TABLE_NAME | ENGINE | TABLE_COLLATION
+bin | InnoDB | latin1_swedish_ci
+bin_config | InnoDB | latin1_swedish_ci
+binary_request | InnoDB | latin1_swedish_ci
+flyway_schema_history | InnoDB | latin1_swedish_ci
+reply | InnoDB | latin1_swedish_ci
+reply_cookies | InnoDB | latin1_swedish_ci
+reply_headers | InnoDB | latin1_swedish_ci
+request | InnoDB | latin1_swedish_ci
+request_headers | InnoDB | latin1_swedish_ci
+request_metric | InnoDB | latin1_swedish_ci
+request_metric_counts | InnoDB | latin1_swedish_ci
+request_query_params | InnoDB | latin1_swedish_ci
+(12 rows)
+
+### columns
+sql: select table_name, column_name, column_type, is_nullable, column_default, extra from information_schema.columns where table_schema='kara' order by table_name, ordinal_position
+TABLE_NAME | COLUMN_NAME | COLUMN_TYPE | IS_NULLABLE | COLUMN_DEFAULT | EXTRA
+bin | id | bigint | NO | null | auto_increment
+bin | creation_date | date | YES | null | 
+bin | last_request | date | YES | null | 
+bin | name | varchar(255) | YES | null | 
+bin | request_count | int | NO | null | 
+bin | reply_id | bigint | YES | null | 
+bin | request_metric_id | bigint | YES | null | 
+bin_config | bin_id | bigint | NO | null | 
+bin_config | config_key | varchar(64) | NO | null | 
+bin_config | config | bit(1) | NO | null | 
+binary_request | id | bigint | NO | null | auto_increment
+binary_request | binary_request | longblob | YES | null | 
+binary_request | bin_id | bigint | YES | null | 
+flyway_schema_history | installed_rank | int | NO | null | 
+flyway_schema_history | version | varchar(50) | YES | null | 
+flyway_schema_history | description | varchar(200) | NO | null | 
+flyway_schema_history | type | varchar(20) | NO | null | 
+flyway_schema_history | script | varchar(1000) | NO | null | 
+flyway_schema_history | checksum | int | YES | null | 
+flyway_schema_history | installed_by | varchar(100) | NO | null | 
+flyway_schema_history | installed_on | timestamp | NO | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+flyway_schema_history | execution_time | int | NO | null | 
+flyway_schema_history | success | tinyint(1) | NO | null | 
+reply | id | bigint | NO | null | auto_increment
+reply | body | text | YES | null | 
+reply | code | int | YES | null | 
+reply | custom | bit(1) | NO | null | 
+reply | mime_type | varchar(255) | YES | null | 
+reply_cookies | reply_id | bigint | NO | null | 
+reply_cookies | cookies | varchar(255) | YES | null | 
+reply_cookies | cookies_key | varchar(255) | NO | null | 
+reply_headers | reply_id | bigint | NO | null | 
+reply_headers | headers | varchar(255) | YES | null | 
+reply_headers | headers_key | varchar(255) | NO | null | 
+request | id | bigint | NO | null | auto_increment
+request | body | longtext | YES | null | 
+request | method | int | YES | null | 
+request | mqtt | bit(1) | NO | null | 
+request | protocol | varchar(255) | YES | null | 
+request | request_time | datetime | YES | null | 
+request | bin_id | bigint | YES | null | 
+request_headers | request_id | bigint | NO | null | 
+request_headers | headers | text | YES | null | 
+request_headers | headers_key | varchar(255) | NO | null | 
+request_metric | id | bigint | NO | null | auto_increment
+request_metric | bin_id | bigint | YES | null | 
+request_metric_counts | request_metric_id | bigint | NO | null | 
+request_metric_counts | counts | int | YES | null | 
+request_metric_counts | counts_key | varchar(255) | NO | null | 
+request_query_params | request_id | bigint | NO | null | 
+request_query_params | query_params | varchar(255) | YES | null | 
+request_query_params | query_params_key | varchar(255) | NO | null | 
+(52 rows)
+
+### indexes
+sql: select table_name, index_name, non_unique, seq_in_index, column_name from information_schema.statistics where table_schema='kara' order by table_name, index_name, seq_in_index
+TABLE_NAME | INDEX_NAME | NON_UNIQUE | SEQ_IN_INDEX | COLUMN_NAME
+bin | FKoei190vbxjw4bpy5fjb6pyr5n | 1 | 1 | reply_id
+bin | FKsuhjsedoxrvx2m0ogjaby2rs1 | 1 | 1 | request_metric_id
+bin | PRIMARY | 0 | 1 | id
+bin | UK_jcbr94tda6vd4awhlwkqet9eb | 0 | 1 | name
+bin_config | PRIMARY | 0 | 1 | bin_id
+bin_config | PRIMARY | 0 | 2 | config_key
+binary_request | FKf5fg0n19ohs4sl32x7qftifow | 1 | 1 | bin_id
+binary_request | PRIMARY | 0 | 1 | id
+flyway_schema_history | flyway_schema_history_s_idx | 1 | 1 | success
+flyway_schema_history | PRIMARY | 0 | 1 | installed_rank
+reply | PRIMARY | 0 | 1 | id
+reply_cookies | PRIMARY | 0 | 1 | reply_id
+reply_cookies | PRIMARY | 0 | 2 | cookies_key
+reply_headers | PRIMARY | 0 | 1 | reply_id
+reply_headers | PRIMARY | 0 | 2 | headers_key
+request | FK9acuxqw13ffbi1bqrs8axshga | 1 | 1 | bin_id
+request | PRIMARY | 0 | 1 | id
+request_headers | header_req_id_idx | 1 | 1 | request_id
+request_headers | PRIMARY | 0 | 1 | request_id
+request_headers | PRIMARY | 0 | 2 | headers_key
+request_metric | FK1m4gb0ajjg5vqsw68yrgkro2n | 1 | 1 | bin_id
+request_metric | PRIMARY | 0 | 1 | id
+request_metric_counts | PRIMARY | 0 | 1 | request_metric_id
+request_metric_counts | PRIMARY | 0 | 2 | counts_key
+request_query_params | param_req_id_idx | 1 | 1 | request_id
+request_query_params | PRIMARY | 0 | 1 | request_id
+request_query_params | PRIMARY | 0 | 2 | query_params_key
+(27 rows)
+
+### foreign keys
+sql: select table_name, column_name, referenced_table_name, referenced_column_name from information_schema.key_column_usage where table_schema='kara' and referenced_table_name is not null order by table_name, column_name
+TABLE_NAME | COLUMN_NAME | REFERENCED_TABLE_NAME | REFERENCED_COLUMN_NAME
+bin | reply_id | reply | id
+bin | request_metric_id | request_metric | id
+bin_config | bin_id | bin | id
+binary_request | bin_id | bin | id
+reply_cookies | reply_id | reply | id
+reply_headers | reply_id | reply | id
+request | bin_id | bin | id
+request_headers | request_id | request | id
+request_metric | bin_id | bin | id
+request_metric_counts | request_metric_id | request_metric | id
+request_query_params | request_id | request | id
+(11 rows)
+

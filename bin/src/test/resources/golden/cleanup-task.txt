@@ -1,0 +1,211 @@
+### req fresh
+> GET /bin/<UUID-1>?a=b
+< 200
+< content-length: 162
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  },
+  "queryParams" : {
+    "a" : "b"
+  }
+}
+
+### req expired
+> POST /bin/<UUID-2>?a=b
+> content-type: text/plain
+> body: body
+< 200
+< content-length: 190
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "4",
+    "host" : "localhost:<PORT>",
+    "content-type" : "text/plain",
+    "user-agent" : "kara-characterization"
+  },
+  "queryParams" : {
+    "a" : "b"
+  }
+}
+
+### req permanent
+> POST /bin/<UUID-3>?a=b
+> content-type: text/plain
+> body: body
+< 200
+< content-length: 190
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "4",
+    "host" : "localhost:<PORT>",
+    "content-type" : "text/plain",
+    "user-agent" : "kara-characterization"
+  },
+  "queryParams" : {
+    "a" : "b"
+  }
+}
+
+### make permanent
+> PUT /api/v1/bins/<UUID-3>/settings
+> content-type: application/json
+> body: {"permanent":true}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-3>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### req permanent again
+> POST /bin/<UUID-3>
+> content-type: text/plain
+> body: body2
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### before: bins
+sql: select name, request_count from bin order by id
+name | request_count
+<UUID-1> | 1
+<UUID-2> | 1
+<UUID-3> | 2
+<UUID-4> | 0
+(4 rows)
+
+### before: request counts
+sql: select b.name, count(r.id) as requests from bin b left join request r on r.bin_id = b.id group by b.id order by b.id
+name | requests
+<UUID-1> | 1
+<UUID-2> | 1
+<UUID-3> | 2
+<UUID-4> | 150
+(4 rows)
+
+### before: orphans
+sql: select request_id, headers_key from request_headers where request_id = 999999
+request_id | headers_key
+999999 | x-orphan
+(1 rows)
+
+### after: bins
+sql: select name, request_count from bin order by id
+name | request_count
+<UUID-1> | 1
+<UUID-4> | 0
+(2 rows)
+
+### after: request counts
+sql: select b.name, count(r.id) as requests, sum(r.body = 'Body truncated.') as truncated from bin b left join request r on r.bin_id = b.id group by b.id order by b.id
+name | requests | truncated
+<UUID-1> | 1 | 0
+<UUID-4> | 150 | 99
+(2 rows)
+
+### after: orphan headers
+sql: select request_id, headers_key from request_headers where request_id = 999999
+request_id | headers_key
+(0 rows)
+
+### after: orphan query params (not cleaned by the task)
+sql: select request_id, query_params_key from request_query_params where request_id = 999999
+request_id | query_params_key
+999999 | orphan
+(1 rows)
+
+### after: leftovers of the deleted bin
+sql: select (select count(*) from request_headers) as headers, (select count(*) from request_query_params) as params, (select count(*) from request_metric) as metrics, (select count(*) from bin_config) as configs
+headers | params | metrics | configs
+3 | 2 | 2 | 2
+(1 rows)
+
+### expired bin is gone
+> GET /api/v1/bins/<UUID-2>/logs
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "Could not find bin with name <UUID-2>"
+}
+
+### fresh bin survives
+> GET /api/v1/bins/<UUID-1>/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "<UUID-1>",
+  "requestCounts" : {
+    "total" : 1,
+    "counts" : {
+      "GET" : 1
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/<UUID-1>",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/<UUID-1>"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 1,
+  "totalBodySize" : "0.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "b"
+    },
+    "mqtt" : false
+  } ]
+}
+

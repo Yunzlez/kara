@@ -1,0 +1,55 @@
+### note
+unknown bin returns null: true
+
+### logs
+> GET /api/v1/bins/<UUID-1>/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "<UUID-1>",
+  "requestCounts" : {
+    "total" : 1,
+    "counts" : {
+      "MQTT" : 1
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/<UUID-1>",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/<UUID-1>"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 1,
+  "totalBodySize" : "10.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : null,
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "hello mqtt",
+    "headers" : {
+      "mqtt_receivedTopic" : "/bin/<UUID-1>"
+    },
+    "protocol" : "MQTT",
+    "queryParams" : { },
+    "mqtt" : true
+  } ]
+}
+
+### db: mqtt request
+sql: select id, method, protocol, body, mqtt from request order by id
+id | method | protocol | body | mqtt
+1 | null | MQTT | hello mqtt | true
+(1 rows)
+
+### db: metrics
+sql: select counts_key, counts from request_metric_counts order by counts_key
+counts_key | counts
+MQTT | 1
+(1 rows)
+

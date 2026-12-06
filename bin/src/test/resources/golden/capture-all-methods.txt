@@ -1,0 +1,607 @@
+### GET /bin
+> GET /bin/<UUID-1>?a=1&b=two
+> content-type: application/json
+> x-custom: abc
+< 200
+< content-length: 223
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}
+
+### GET /api/v1/bins
+> GET /api/v1/bins/<UUID-1>?c=3
+> content-type: application/json
+> x-custom: abc
+< 200
+< content-length: 213
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "c" : "3"
+  }
+}
+
+### POST /bin
+> POST /bin/<UUID-1>?a=1&b=two
+> content-type: application/json
+> x-custom: abc
+> body: {"m":"POST"}
+< 200
+< content-length: 224
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "12",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}
+
+### POST /api/v1/bins
+> POST /api/v1/bins/<UUID-1>?c=3
+> content-type: application/json
+> x-custom: abc
+> body: {"api":"POST"}
+< 200
+< content-length: 214
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "14",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "c" : "3"
+  }
+}
+
+### PUT /bin
+> PUT /bin/<UUID-1>?a=1&b=two
+> content-type: application/json
+> x-custom: abc
+> body: {"m":"PUT"}
+< 200
+< content-length: 224
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "11",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}
+
+### PUT /api/v1/bins
+> PUT /api/v1/bins/<UUID-1>?c=3
+> content-type: application/json
+> x-custom: abc
+> body: {"api":"PUT"}
+< 200
+< content-length: 214
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "13",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "c" : "3"
+  }
+}
+
+### DELETE /bin
+> DELETE /bin/<UUID-1>?a=1&b=two
+> content-type: application/json
+> x-custom: abc
+< 200
+< content-length: 223
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}
+
+### DELETE /api/v1/bins
+> DELETE /api/v1/bins/<UUID-1>?c=3
+> content-type: application/json
+> x-custom: abc
+< 200
+< content-length: 213
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization",
+    "x-custom" : "abc"
+  },
+  "queryParams" : {
+    "c" : "3"
+  }
+}
+
+### PATCH /bin
+> PATCH /bin/<UUID-1>?a=1&b=two
+> content-type: application/json
+> x-custom: abc
+> body: {"m":"PATCH"}
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "You reached the limit for this bin. Bins have a limit of 8 requests."
+}
+
+### PATCH /api/v1/bins
+> PATCH /api/v1/bins/<UUID-1>?c=3
+> content-type: application/json
+> x-custom: abc
+> body: {"api":"PATCH"}
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "You reached the limit for this bin. Bins have a limit of 8 requests."
+}
+
+### HEAD
+> HEAD /bin/<UUID-1>
+< 400
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### OPTIONS
+> OPTIONS /bin/<UUID-1>
+> access-control-request-method: POST
+> origin: http://example.org
+< 200
+< access-control-allow-methods: GET,POST,PUT,DELETE,PATCH
+< access-control-allow-origin: *
+< access-control-max-age: 1800
+< allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### log after all
+> GET /api/v1/bins/<UUID-1>/logs?limit=100
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "<UUID-1>",
+  "requestCounts" : {
+    "total" : 8,
+    "counts" : {
+      "DELETE" : 2,
+      "POST" : 2,
+      "GET" : 2,
+      "PUT" : 2
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/<UUID-1>",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/<UUID-1>"
+  },
+  "page" : 0,
+  "limit" : 100,
+  "totalPages" : 1,
+  "totalBodySize" : "50.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "1",
+      "b" : "two"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 2,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "c" : "3"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 3,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "{\"m\":\"POST\"}",
+    "headers" : {
+      "content-length" : "12",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "1",
+      "b" : "two"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 4,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "{\"api\":\"POST\"}",
+    "headers" : {
+      "content-length" : "14",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "c" : "3"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 5,
+    "method" : "PUT",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "{\"m\":\"PUT\"}",
+    "headers" : {
+      "content-length" : "11",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "1",
+      "b" : "two"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 6,
+    "method" : "PUT",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "{\"api\":\"PUT\"}",
+    "headers" : {
+      "content-length" : "13",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "c" : "3"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 7,
+    "method" : "DELETE",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "1",
+      "b" : "two"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 8,
+    "method" : "DELETE",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/json",
+      "x-custom" : "abc",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "c" : "3"
+    },
+    "mqtt" : false
+  } ]
+}
+
+### log after all, requests endpoint
+> GET /api/v1/bins/<UUID-1>/requests?limit=100
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+[ {
+  "method" : "DELETE",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}, {
+  "method" : "DELETE",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "c" : "3"
+  }
+}, {
+  "method" : "GET",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}, {
+  "method" : "GET",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "c" : "3"
+  }
+}, {
+  "method" : "POST",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "{\"api\":\"POST\"}",
+  "headers" : {
+    "content-length" : "14",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "c" : "3"
+  }
+}, {
+  "method" : "POST",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "{\"m\":\"POST\"}",
+  "headers" : {
+    "content-length" : "12",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+}, {
+  "method" : "PUT",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "{\"api\":\"PUT\"}",
+  "headers" : {
+    "content-length" : "13",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "c" : "3"
+  }
+}, {
+  "method" : "PUT",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "{\"m\":\"PUT\"}",
+  "headers" : {
+    "content-length" : "11",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "x-custom" : "abc",
+    "user-agent" : "kara-characterization"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "a" : "1",
+    "b" : "two"
+  }
+} ]
+
+### db: methods stored as ordinals
+sql: select method, count(*) as n from request group by method order by method
+method | n
+0 | 2
+2 | 2
+3 | 2
+5 | 2
+(4 rows)
+
+### db: metrics
+sql: select counts_key, counts from request_metric_counts order by counts_key
+counts_key | counts
+DELETE | 2
+GET | 2
+POST | 2
+PUT | 2
+(4 rows)
+
+### db: bin
+sql: select id, name, request_count from bin order by id
+id | name | request_count
+1 | <UUID-1> | 8
+(1 rows)
+

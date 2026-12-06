@@ -1,0 +1,71 @@
+### stomp connect response
+CONNECTED
+version:1.2
+heart-beat:<HB>
+
+<NUL>
+
+### trigger request
+> POST /bin/<UUID-1>?q=1
+> content-type: application/json
+> body: {"live":true}
+< 200
+< content-length: 197
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "13",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/json",
+    "user-agent" : "kara-characterization"
+  },
+  "queryParams" : {
+    "q" : "1"
+  }
+}
+
+### stomp message
+MESSAGE
+destination:/topic/newrequests/<UUID-1>
+content-type:application/json
+subscription:<SUB>
+message-id:<ID>
+content-length:284
+
+{"id":1,"method":"POST","requestTime":"<TIMESTAMP>","body":"{\"live\":true}","headers":{"content-length":"13","host":"localhost:<PORT>","content-type":"application/json","user-agent":"kara-characterization"},"protocol":"HTTP/1.1","queryParams":{"q":"1"},"mqtt":false}<NUL>
+
+### trigger second request on api route
+> GET /api/v1/bins/<UUID-1>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### stomp message 2
+MESSAGE
+destination:/topic/newrequests/<UUID-1>
+content-type:application/json
+subscription:<SUB>
+message-id:<ID>
+content-length:228
+
+{"id":2,"method":"GET","requestTime":"<TIMESTAMP>","body":"","headers":{"content-length":"0","host":"localhost:<PORT>","user-agent":"kara-characterization"},"protocol":"HTTP/1.1","queryParams":null,"mqtt":false}<NUL>
+
