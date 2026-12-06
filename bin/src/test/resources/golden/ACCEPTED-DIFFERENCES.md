@@ -16,6 +16,13 @@ golden file was re-recorded; `git log -p` on a golden file shows the exact chang
 |---|---|---|
 | every golden containing the 500 error page (`capture-bodies-headers-params`, `code-endpoint`, `delay-endpoints`, `error-pages-and-routing`, `html-settings-form`, `lifecycle-and-listing`, `log-views`) | The error page is now rendered completely: it ends with the stack-trace block, the closing tags and the scripts, and is sent chunked instead of with a `Content-Length` | Since Thymeleaf 3.0.12 (1.4.2) the template `kara-error.html` threw `Instantiation of new objects and access to static classes is forbidden` while rendering the stack trace, which cut every 500 page off after the header. The template no longer calls `T(java.lang.System)`; it splits the trace on a newline instead. |
 
+## 1.4.4: intentional bug fixes, `/error` controller
+
+| Golden files | Change | Why |
+|---|---|---|
+| `capture-bodies-headers-params`, `rename-permanent-clear`, `settings-custom-reply` | An unhandled exception on a non-GET request (POST/PUT/DELETE/PATCH) now returns the 500 error page. It used to return an empty `405` with `Allow: GET` | `/error` was mapped with `@GetMapping`, but the container forwards the error with the method of the failed request, so the error page itself was rejected. `/error` now accepts every method. |
+| `error-pages-and-routing` | `GET /error` requested directly returns the 404 page with status 404. It used to return a 500 (NullPointerException) | The controller assumed the container always set the error attributes. With none present there is nothing to show, so it is treated as not found. |
+
 The stack frames themselves are elided in the golden files (they differ per library version); the exception line is kept.
 
 Everything else (all responses, database contents, schema, stored enum ordinals, cleanup task results, websocket

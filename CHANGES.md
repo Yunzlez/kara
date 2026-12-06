@@ -45,3 +45,4 @@
   therefore pinned. Moving to a current driver needs a decision about the table character set (planned for 1.5).
 - Added characterization tests (bin/src/test, see README there) that pin down the behaviour of 1.4.3
 - Fixed the 500 error page: the stack trace block no longer fails to render with Thymeleaf 3.0.12+ (it was cut off since 1.4.2)
+- Fixed the error controller: errors on POST/PUT/DELETE/PATCH requests now show the 500 page instead of an empty 405, and opening /error directly shows the 404 page instead of throwing
