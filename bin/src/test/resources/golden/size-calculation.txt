@@ -41,8 +41,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "2000",
-    "host" : "localhost:<PORT>",
     "content-type" : "text/plain",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization"
   }
 }
@@ -80,8 +80,8 @@
     "body" : "<2000 x 'x'>",
     "headers" : {
       "content-length" : "2000",
-      "host" : "localhost:<PORT>",
       "content-type" : "text/plain",
+      "host" : "localhost:<PORT>",
       "user-agent" : "kara-characterization"
     },
     "protocol" : "HTTP/1.1",
@@ -106,8 +106,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "90000",
-    "host" : "localhost:<PORT>",
     "content-type" : "text/plain",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization"
   }
 }
@@ -145,8 +145,8 @@
     "body" : "<90000 x 'y'>",
     "headers" : {
       "content-length" : "90000",
-      "host" : "localhost:<PORT>",
       "content-type" : "text/plain",
+      "host" : "localhost:<PORT>",
       "user-agent" : "kara-characterization"
     },
     "protocol" : "HTTP/1.1",

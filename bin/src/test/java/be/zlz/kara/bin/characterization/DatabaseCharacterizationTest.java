@@ -22,20 +22,15 @@ class DatabaseCharacterizationTest extends CharacterizationBase {
         t.section("tables", dump("select table_name, engine, table_collation from information_schema.tables where table_schema='kara' order by table_name"));
         t.section("columns", dump("select table_name, column_name, column_type, is_nullable, column_default, extra from information_schema.columns where table_schema='kara' order by table_name, ordinal_position"));
         t.section("indexes", dump("select table_name, index_name, non_unique, seq_in_index, column_name from information_schema.statistics where table_schema='kara' order by table_name, index_name, seq_in_index"));
-        t.section("foreign keys", dump("select table_name, column_name, referenced_table_name, referenced_column_name from information_schema.key_column_usage where table_schema='kara' and referenced_table_name is not null order by table_name, column_name"));
+        t.section("foreign keys", dump("select table_name, column_name, constraint_name, referenced_table_name, referenced_column_name from information_schema.key_column_usage where table_schema='kara' and referenced_table_name is not null order by table_name, column_name"));
         Golden.check("schema", t.text());
     }
 
     @Test
     void enumOrdinalsStayStable() {
-        // Request.method and Reply.code are persisted as the ordinal of Spring's HttpMethod / HttpStatus enums.
-        // If a framework upgrade reorders those enums every stored row silently changes meaning.
+        // Request.method and Reply.code are persisted as the ordinal of Spring 5's HttpMethod / HttpStatus enums
+        // (frozen in HttpMethodConverter / HttpStatusConverter). Existing rows must keep their meaning.
         Transcript t = transcript();
-        StringBuilder sb = new StringBuilder();
-        for (org.springframework.http.HttpStatus s : org.springframework.http.HttpStatus.values()) {
-            sb.append(s.ordinal()).append(':').append(s.value()).append('\n');
-        }
-        t.section("HttpStatus ordinal:value", sb.toString());
         String bin = newBin(t);
         for (String m : new String[]{"GET", "POST", "PUT", "DELETE", "PATCH"}) {
             t.quiet(m, "/bin/" + bin, Map.of(), m.equals("GET") || m.equals("DELETE") ? null : "x");

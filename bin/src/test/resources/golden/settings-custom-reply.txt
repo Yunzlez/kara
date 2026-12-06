@@ -46,8 +46,8 @@
   "mimeType" : "text/xml",
   "body" : "<ok/>",
   "headers" : {
-    "X-Reply" : "yes",
-    "Content-Type" : "ignored"
+    "Content-Type" : "ignored",
+    "X-Reply" : "yes"
   },
   "customName" : "<UUID-1>",
   "config" : {

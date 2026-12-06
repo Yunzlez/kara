@@ -36,8 +36,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "4",
-    "host" : "localhost:<PORT>",
     "content-type" : "text/plain",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization"
   },
   "queryParams" : {
@@ -61,8 +61,8 @@
   "mimeType" : "application/json",
   "headers" : {
     "content-length" : "4",
-    "host" : "localhost:<PORT>",
     "content-type" : "text/plain",
+    "host" : "localhost:<PORT>",
     "user-agent" : "kara-characterization"
   },
   "queryParams" : {

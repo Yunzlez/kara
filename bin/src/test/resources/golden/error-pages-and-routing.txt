@@ -252,7 +252,7 @@
 < access-control-allow-methods: GET
 < access-control-allow-origin: *
 < access-control-max-age: 1800
-< allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+< allow: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT
 < content-length: 0
 < vary: Origin
 < vary: Access-Control-Request-Method

@@ -1,0 +1,1032 @@
+### legacy bin logs
+> GET /api/v1/bins/legacy-bin/logs?limit=50
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "legacy-bin",
+  "requestCounts" : {
+    "total" : 8,
+    "counts" : {
+      "DELETE" : 1,
+      "GET" : 1,
+      "HEAD" : 1,
+      "OPTIONS" : 1,
+      "PATCH" : 1,
+      "POST" : 1,
+      "PUT" : 1,
+      "TRACE" : 1
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/legacy-bin",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/legacy-bin"
+  },
+  "page" : 0,
+  "limit" : 50,
+  "totalPages" : 1,
+  "totalBodySize" : "48.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 0",
+    "headers" : {
+      "x-n" : "v0"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "0"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 2,
+    "method" : "HEAD",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 1",
+    "headers" : {
+      "x-n" : "v1"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "1"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 3,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 2",
+    "headers" : {
+      "x-n" : "v2"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "2"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 4,
+    "method" : "PUT",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 3",
+    "headers" : {
+      "x-n" : "v3"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "3"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 5,
+    "method" : "PATCH",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 4",
+    "headers" : {
+      "x-n" : "v4"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "4"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 6,
+    "method" : "DELETE",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 5",
+    "headers" : {
+      "x-n" : "v5"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "5"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 7,
+    "method" : "OPTIONS",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 6",
+    "headers" : {
+      "x-n" : "v6"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "6"
+    },
+    "mqtt" : false
+  }, {
+    "id" : 8,
+    "method" : "TRACE",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "body 7",
+    "headers" : {
+      "x-n" : "v7"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "q" : "7"
+    },
+    "mqtt" : false
+  } ]
+}
+
+### legacy bin requests
+> GET /api/v1/bins/legacy-bin/requests?limit=50
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+[ {
+  "method" : "DELETE",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 5",
+  "headers" : {
+    "x-n" : "v5"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "5"
+  }
+}, {
+  "method" : "GET",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 0",
+  "headers" : {
+    "x-n" : "v0"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "0"
+  }
+}, {
+  "method" : "HEAD",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 1",
+  "headers" : {
+    "x-n" : "v1"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "1"
+  }
+}, {
+  "method" : "OPTIONS",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 6",
+  "headers" : {
+    "x-n" : "v6"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "6"
+  }
+}, {
+  "method" : "PATCH",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 4",
+  "headers" : {
+    "x-n" : "v4"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "4"
+  }
+}, {
+  "method" : "POST",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 2",
+  "headers" : {
+    "x-n" : "v2"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "2"
+  }
+}, {
+  "method" : "PUT",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 3",
+  "headers" : {
+    "x-n" : "v3"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "3"
+  }
+}, {
+  "method" : "TRACE",
+  "requestTime" : "<TIMESTAMP>",
+  "body" : "body 7",
+  "headers" : {
+    "x-n" : "v7"
+  },
+  "protocol" : "HTTP/1.1",
+  "queryParams" : {
+    "q" : "7"
+  }
+} ]
+
+### legacy bin settings
+> GET /api/v1/bins/legacy-bin/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 201,
+  "mimeType" : "text/plain",
+  "body" : "legacy reply",
+  "headers" : {
+    "X-Legacy" : "yes"
+  },
+  "customName" : "legacy-bin",
+  "config" : {
+    "isPermanent" : false
+  },
+  "permanent" : false
+}
+
+### legacy bin html
+> GET /bin/legacy-bin/log?limit=50
+> accept: text/html
+< 200
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    
+    <title>Bin legacy-bin</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/solarized-dark.css"/>
+</head>
+<body>
+
+<div class="ui container">
+    <div class="spaced"></div>
+    
+    
+    <h2 class="ui dividing header header-bar" id="title">Bin legacy-bin</h2>
+    <div class="ui button red header-bar" id="emptybtn"><i class="ui icon trash"></i></div>
+    <div class="ui button blue header-bar" id="settingsbtn"><i class="ui icon settings"></i></div>
+    <div class="ui icon message">
+        <i class="external icon"></i>
+        <div class="content">
+            <div class="header">Request URL</div>
+            <p>
+                <b>HTTP:</b> <a id="reqUrl" href="http://localhost:<PORT>/bin/legacy-bin">http://localhost:<PORT>/bin/legacy-bin</a>
+                <button id="copyme" class="mini ui icon button blue" data-clipboard-target="#reqUrl"><i
+                        class="copy icon"></i></button>
+            </p>
+            
+        </div>
+    </div>
+    <div class="flexcontainer">
+        <div class="ui statistic flexitem">
+            
+            <div class="value" id="requestCount">8</div>
+            <div class="label">Requests</div>
+        </div>
+        <div class="ui statistic flexitem">
+            
+            <div class="value" id="getCount">1</div>
+            <div class="label">Get</div>
+        </div>
+        <div class="ui statistic flexitem">
+            
+            <div class="value" id="postCount">1</div>
+            <div class="label">Post</div>
+        </div>
+        <div class="ui statistic flexitem">
+            
+            <div class="value" id="deleteCount">1</div>
+            <div class="label">Delete</div>
+        </div>
+        <div class="ui statistic flexitem">
+            
+            <div class="value" id="putCount">1</div>
+            <div class="label">Put</div>
+        </div>
+        <div class="ui statistic flexitem">
+            
+            <div class="value" id="patchCount">1</div>
+            <div class="label">Patch</div>
+        </div>
+        <div class="ui statistic flexitem">
+            <div class="value" id="mqttCount">0</div>
+            <div class="label">Mqtt</div>
+        </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    
+
+    <div class="spacer"></div>
+
+    <div class="ui styled fluid accordion" id="reqLog">
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon get">GET</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 0</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 0</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v0</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon head">HEAD</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 1</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 1</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v1</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>1</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon post">POST</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 2</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 2</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v2</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>2</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon put">PUT</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 3</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 3</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v3</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>3</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon patch">PATCH</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 4</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 4</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v4</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>4</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon delete">DELETE</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 5</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 5</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v5</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>5</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon options">OPTIONS</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 6</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 6</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v6</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>6</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <i class="dropdown icon"></i>
+                <span class="requesticon trace">TRACE</span>
+                <!--If MQTT-->
+                
+                <span class="ellipsize">body 7</span>
+            </div>
+            <div class="content">
+                <h4><TIMESTAMP></h4>
+                <div>
+                    <h3>Body</h3>
+                    <div class="ui divider"></div>
+                    <pre>
+                         <code class="pretty">body 7</code>
+                     </pre>
+                </div>
+                <div>
+                    <h3>Headers</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>x-n</td>
+                            <td>v7</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="ui divider"></div>
+                    <h3>Query Parameters</h3>
+                    <div class="ui divider"></div>
+                    <table>
+                        <tr>
+                            <th class="namecolumn">Name</th>
+                            <th class="valuecolumn">Value</th>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>7</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="spacer"></div>
+    
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/highlight.pack.js"></script>
+<script src="/js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.3.0/mustache.min.js"></script>
+<script src="/js/clipboard.min.js"></script>
+<script src="/js/websockets.js"></script>
+</html>
+
+### legacy bin settings page
+> GET /bin/legacy-bin/log/settings
+> accept: text/html
+< 406
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/legacy-bin/log/settings</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            <p></p>
+        </div>
+    </div>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### list bins
+> GET /api/v1/bins
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+[ {
+  "binName" : "legacy-bin",
+  "requestCounts" : {
+    "total" : 8,
+    "counts" : {
+      "DELETE" : 1,
+      "GET" : 1,
+      "HEAD" : 1,
+      "OPTIONS" : 1,
+      "PATCH" : 1,
+      "POST" : 1,
+      "PUT" : 1,
+      "TRACE" : 1
+    }
+  }
+}, {
+  "binName" : "legacy-bin-2",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  }
+}, {
+  "binName" : "legacy-bin-3",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  }
+}, {
+  "binName" : "legacy-bin-4",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  }
+}, {
+  "binName" : "legacy-bin-5",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  }
+} ]
+
+### legacy reply is served (201)
+> GET /bin/legacy-bin
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "You reached the limit for this bin. Bins have a limit of 8 requests."
+}
+
+### legacy reply 2
+> GET /bin/legacy-bin-2
+< 418
+< content-length: 6
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+teapot
+
+### legacy settings 2
+> GET /api/v1/bins/legacy-bin-2/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 418,
+  "mimeType" : "text/plain",
+  "body" : "teapot",
+  "headers" : { },
+  "customName" : "legacy-bin-2",
+  "config" : { },
+  "permanent" : false
+}
+
+### legacy reply 3
+> GET /bin/legacy-bin-3
+< 500
+< content-length: 6
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+broken
+
+### legacy settings 3
+> GET /api/v1/bins/legacy-bin-3/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 500,
+  "mimeType" : "text/plain",
+  "body" : "broken",
+  "headers" : { },
+  "customName" : "legacy-bin-3",
+  "config" : { },
+  "permanent" : false
+}
+
+### legacy reply 4
+> GET /bin/legacy-bin-4
+< 200
+< content-length: 4
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+fine
+
+### legacy settings 4
+> GET /api/v1/bins/legacy-bin-4/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 200,
+  "mimeType" : "text/plain",
+  "body" : "fine",
+  "headers" : { },
+  "customName" : "legacy-bin-4",
+  "config" : { },
+  "permanent" : false
+}
+
+### legacy reply 5
+> GET /bin/legacy-bin-5
+< 302
+< content-length: 5
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+moved
+
+### legacy settings 5
+> GET /api/v1/bins/legacy-bin-5/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 302,
+  "mimeType" : "text/plain",
+  "body" : "moved",
+  "headers" : { },
+  "customName" : "legacy-bin-5",
+  "config" : { },
+  "permanent" : false
+}
+
+### new request on legacy bin
+> PATCH /bin/legacy-bin
+> content-type: text/plain
+> body: new
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "You reached the limit for this bin. Bins have a limit of 8 requests."
+}
+
+### db: methods after
+sql: select id, method, body from request order by id
+id | method | body
+1 | 0 | body 0
+2 | 1 | body 1
+3 | 2 | body 2
+4 | 3 | body 3
+5 | 4 | body 4
+6 | 5 | body 5
+7 | 6 | body 6
+8 | 7 | body 7
+9 | 0 | 
+10 | 0 | 
+11 | 0 | 
+12 | 0 | 
+(12 rows)
+
+### db: counts after
+sql: select counts_key, counts from request_metric_counts where request_metric_id = 1 order by counts_key
+counts_key | counts
+DELETE | 1
+GET | 1
+HEAD | 1
+OPTIONS | 1
+PATCH | 1
+POST | 1
+PUT | 1
+TRACE | 1
+(8 rows)
+
