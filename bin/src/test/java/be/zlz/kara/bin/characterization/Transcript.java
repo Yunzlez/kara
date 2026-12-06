@@ -122,9 +122,9 @@ public class Transcript {
         out.append("< ").append(resp.status).append('\n');
         resp.headers.forEach((k, vs) -> {
             if (!DROPPED_HEADERS.contains(k)) {
-                // Allow is built from a HashSet, its order is not stable
+                // Allow (HashSet) and the Accept sent with a 406 (handler registration order, differs per JVM) are unordered lists
                 vs.forEach(v -> out.append("< ").append(k).append(": ")
-                        .append(k.equals("allow") ? sortedList(v) : v).append('\n'));
+                        .append(k.equals("allow") || k.equals("accept") ? sortedList(v) : v).append('\n'));
             }
         });
         out.append("<\n");

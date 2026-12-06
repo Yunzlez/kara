@@ -269,7 +269,7 @@ teapot
 > content-type: text/plain
 > body: x
 < 415
-< accept: application/json, application/x-jackson-smile, application/*+json
+< accept: application/*+json, application/json, application/x-jackson-smile
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
