@@ -1,0 +1,290 @@
+### req
+> GET /bin/<UUID-1>?a=b
+< 200
+< content-length: 162
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  },
+  "queryParams" : {
+    "a" : "b"
+  }
+}
+
+### rename
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"customName":"my-custom-bin"}
+< 303
+< content-length: 0
+< location: /api/v1/bins/my-custom-bin/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### old name is gone
+> GET /api/v1/bins/<UUID-1>/logs
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "Could not find bin with name <UUID-1>"
+}
+
+### new name works
+> GET /api/v1/bins/my-custom-bin/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "my-custom-bin",
+  "requestCounts" : {
+    "total" : 1,
+    "counts" : {
+      "GET" : 1
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/my-custom-bin",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/my-custom-bin"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 1,
+  "totalBodySize" : "0.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "b"
+    },
+    "mqtt" : false
+  } ]
+}
+
+### rename onto an existing name
+> PUT /api/v1/bins/my-custom-bin/settings
+> content-type: application/json
+> body: {"customName":"my-custom-bin"}
+< 303
+< content-length: 0
+< location: /api/v1/bins/my-custom-bin/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### rename onto a different existing name (unique violation)
+> PUT /api/v1/bins/<UUID-2>/settings
+> content-type: application/json
+> body: {"customName":"my-custom-bin"}
+< 405
+< allow: GET
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### make permanent clears existing requests
+> PUT /api/v1/bins/my-custom-bin/settings
+> content-type: application/json
+> body: {"permanent":true}
+< 303
+< content-length: 0
+< location: /api/v1/bins/my-custom-bin/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### logs after permanent
+> GET /api/v1/bins/my-custom-bin/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "my-custom-bin",
+  "requestCounts" : {
+    "total" : 1,
+    "counts" : {
+      "GET" : 1
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/my-custom-bin",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/my-custom-bin"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 1,
+  "totalBodySize" : "0.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : {
+      "a" : "b"
+    },
+    "mqtt" : false
+  } ]
+}
+
+### req on permanent
+> GET /bin/my-custom-bin
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### clear via api
+> DELETE /api/v1/bins/my-custom-bin/logs
+< 303
+< content-length: 0
+< location: /api/v1/bins/my-custom-bin/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### logs after clear
+> GET /api/v1/bins/my-custom-bin/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "my-custom-bin",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/my-custom-bin",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/my-custom-bin"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 0,
+  "totalBodySize" : "0.0B",
+  "requests" : [ ]
+}
+
+### req again
+> GET /bin/my-custom-bin
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### clear via legacy get route
+> GET /bin/my-custom-bin/delete
+< 302
+< content-language: en-US
+< content-length: 0
+< location: http://localhost:<PORT>/bin/my-custom-bin/log
+<
+
+
+### logs after legacy clear
+> GET /api/v1/bins/my-custom-bin/logs
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "my-custom-bin",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/my-custom-bin",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/my-custom-bin"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 0,
+  "totalBodySize" : "0.0B",
+  "requests" : [ ]
+}
+
+### clear unknown bin
+> DELETE /api/v1/bins/unknown/logs
+< 303
+< content-length: 0
+< location: /api/v1/bins/unknown/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### db: bin_config
+sql: select b.name, c.config_key, c.config from bin_config c join bin b on b.id = c.bin_id order by b.id, c.config_key
+name | config_key | config
+my-custom-bin | isPermanent | false
+<UUID-2> | isPermanent | false
+(2 rows)
+

@@ -1,0 +1,449 @@
+### settings page (html)
+> GET /bin/<UUID-1>/log/settings
+> accept: text/html
+< 406
+< content-language: en-US
+< content-length: 888
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/<UUID-1>/log/settings</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### settings page (json accept)
+> GET /bin/<UUID-1>/log/settings
+> accept: application/json
+< 200
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Bin <UUID-1> settings</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body>
+<div class="ui container">
+    <h1>Bin <UUID-1> settings</h1>
+    <h3 class="ui dividing header">Custom reply</h3>
+    <form action="settings" method="post">
+        <div class="ui form">
+            <div class="field">
+                <div class="ui labeled fluid input">
+                    <div class="ui label">
+                        Bin name
+                    </div>
+                    <div class="inline field">
+                        <input type="text" id="customName" name="customName" value="<UUID-1>"/>
+                    </div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="ui checkbox">
+                    <input type="checkbox" id="permanent1" name="permanent" value="true"/><input type="hidden" name="_permanent" value="on"/>
+                    <label>Make this bin permanent</label>
+                </div>
+            </div>
+            <h4 class="ui horizontal divider header">
+                Custom reply
+            </h4>
+            <div class="ui labeled fluid input">
+                <div class="ui label">
+                    Return Code
+                </div>
+                <div class="inline field">
+                    <input type="number" max="599" id="requestcode" maxlength="3" minlength="3" name="code" value=""/>
+                    <div class="ui left pointing label" id="requestdesc">
+                        NOT_FOUND
+                    </div>
+                </div>
+
+            </div>
+            <br/>
+            <div class="ui labeled input">
+                <div class="ui label">Content-Type</div>
+                <input id="mimeType" name="mimeType" value=""/>
+            </div>
+            <br/>
+            <div class="ui horizontal divider"></div>
+            <div class="field">
+                <label>Body</label>
+                <textarea rows="5" id="body" name="body"></textarea>
+            </div>
+            <h4 class="ui horizontal divider header">
+                Headers
+            </h4>
+            <div class="headers">
+                <div class="header-entries">
+                    <div class="field header-entry">
+                        <div class="three fields">
+                            <div class="field">
+                                <input type="text" placeholder="Name" id="headerNames0" name="headerNames[0]" />
+                            </div>
+                            <div class="field">
+                                <input type="text" placeholder="Value" id="headerValues0" name="headerValues[0]" />
+                            </div>
+                            <div class="two buttons">
+                                <div class="ui red button removebtn remove-header">
+                                    <i class="remove icon"></i>
+                                    Remove
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ui button green" id="addHeader">
+                    <i class="icon plus"></i>
+                    Add
+                </div>
+            </div>
+            <!--            <h4 class="ui horizontal divider header">-->
+            <!--                Cookies-->
+            <!--            </h4>-->
+            <!--            <div class="cookies">-->
+            <!--                <div class="field">-->
+            <!--                    <div class="three fields">-->
+            <!--                        <div class="field">-->
+            <!--                            <input type="text" placeholder="Name"/>-->
+            <!--                        </div>-->
+            <!--                        <div class="field">-->
+            <!--                            <input type="text" placeholder="Value"/>-->
+            <!--                        </div>-->
+            <!--                        <div class="two buttons">-->
+            <!--                            <div class="ui red button removebtn">-->
+            <!--                                <i class="remove icon"></i>-->
+            <!--                                Remove-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--                <div class="ui button green" id="addCookier">-->
+            <!--                    <i class="icon plus"></i>-->
+            <!--                    Add-->
+            <!--                </div>-->
+            <!--            </div>-->
+            <br/>
+            <button class="ui green submit button" type="submit">Save</button>
+            <div class="ui red button" id="canceledit">Cancel</div>
+        </div>
+    </form>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.5.1.min.js"
+        integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+        crossorigin="anonymous"></script>
+<script src="/js/clipboard.min.js"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### settings page (no accept)
+> GET /bin/<UUID-1>/log/settings
+< 200
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Bin <UUID-1> settings</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body>
+<div class="ui container">
+    <h1>Bin <UUID-1> settings</h1>
+    <h3 class="ui dividing header">Custom reply</h3>
+    <form action="settings" method="post">
+        <div class="ui form">
+            <div class="field">
+                <div class="ui labeled fluid input">
+                    <div class="ui label">
+                        Bin name
+                    </div>
+                    <div class="inline field">
+                        <input type="text" id="customName" name="customName" value="<UUID-1>"/>
+                    </div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="ui checkbox">
+                    <input type="checkbox" id="permanent1" name="permanent" value="true"/><input type="hidden" name="_permanent" value="on"/>
+                    <label>Make this bin permanent</label>
+                </div>
+            </div>
+            <h4 class="ui horizontal divider header">
+                Custom reply
+            </h4>
+            <div class="ui labeled fluid input">
+                <div class="ui label">
+                    Return Code
+                </div>
+                <div class="inline field">
+                    <input type="number" max="599" id="requestcode" maxlength="3" minlength="3" name="code" value=""/>
+                    <div class="ui left pointing label" id="requestdesc">
+                        NOT_FOUND
+                    </div>
+                </div>
+
+            </div>
+            <br/>
+            <div class="ui labeled input">
+                <div class="ui label">Content-Type</div>
+                <input id="mimeType" name="mimeType" value=""/>
+            </div>
+            <br/>
+            <div class="ui horizontal divider"></div>
+            <div class="field">
+                <label>Body</label>
+                <textarea rows="5" id="body" name="body"></textarea>
+            </div>
+            <h4 class="ui horizontal divider header">
+                Headers
+            </h4>
+            <div class="headers">
+                <div class="header-entries">
+                    <div class="field header-entry">
+                        <div class="three fields">
+                            <div class="field">
+                                <input type="text" placeholder="Name" id="headerNames0" name="headerNames[0]" />
+                            </div>
+                            <div class="field">
+                                <input type="text" placeholder="Value" id="headerValues0" name="headerValues[0]" />
+                            </div>
+                            <div class="two buttons">
+                                <div class="ui red button removebtn remove-header">
+                                    <i class="remove icon"></i>
+                                    Remove
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ui button green" id="addHeader">
+                    <i class="icon plus"></i>
+                    Add
+                </div>
+            </div>
+            <!--            <h4 class="ui horizontal divider header">-->
+            <!--                Cookies-->
+            <!--            </h4>-->
+            <!--            <div class="cookies">-->
+            <!--                <div class="field">-->
+            <!--                    <div class="three fields">-->
+            <!--                        <div class="field">-->
+            <!--                            <input type="text" placeholder="Name"/>-->
+            <!--                        </div>-->
+            <!--                        <div class="field">-->
+            <!--                            <input type="text" placeholder="Value"/>-->
+            <!--                        </div>-->
+            <!--                        <div class="two buttons">-->
+            <!--                            <div class="ui red button removebtn">-->
+            <!--                                <i class="remove icon"></i>-->
+            <!--                                Remove-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--                <div class="ui button green" id="addCookier">-->
+            <!--                    <i class="icon plus"></i>-->
+            <!--                    Add-->
+            <!--                </div>-->
+            <!--            </div>-->
+            <br/>
+            <button class="ui green submit button" type="submit">Save</button>
+            <div class="ui red button" id="canceledit">Cancel</div>
+        </div>
+    </form>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.5.1.min.js"
+        integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+        crossorigin="anonymous"></script>
+<script src="/js/clipboard.min.js"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### settings page unknown bin
+> GET /bin/unknown/log/settings
+> accept: text/html
+< 406
+< content-language: en-US
+< content-length: 859
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/unknown/log/settings</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### save form
+> POST /bin/<UUID-1>/log/settings
+> accept: application/json
+> content-type: application/x-www-form-urlencoded
+> body: code=202&mimeType=text%2Fplain&body=form+body&customName=<UUID-1>&headerNames=X-A&headerValues=1&headerNames=X-B&headerValues=2
+< 302
+< content-language: en-US
+< content-length: 0
+< location: http://localhost:<PORT>/bin/<UUID-1>/log
+<
+
+
+### settings page after save
+> GET /bin/<UUID-1>/log/settings
+> accept: text/html
+< 406
+< content-language: en-US
+< content-length: 888
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/<UUID-1>/log/settings</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### request gets the form reply
+> GET /bin/<UUID-1>
+< 202
+< content-length: 9
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+< x-a: 1
+< x-b: 2
+<
+form body
+
+### save form with permanent + rename
+> POST /bin/<UUID-1>/log/settings
+> content-type: application/x-www-form-urlencoded
+> body: code=200&mimeType=text%2Fplain&body=&customName=renamed-by-form&permanent=true
+< 302
+< content-language: en-US
+< content-length: 0
+< location: http://localhost:<PORT>/bin/renamed-by-form/log
+<
+
+
+### settings page for renamed
+> GET /bin/renamed-by-form/log/settings
+> accept: text/html
+< 406
+< content-language: en-US
+< content-length: 867
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/renamed-by-form/log/settings</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### charts stub
+> GET /bin/renamed-by-form/log/charts
+< 200
+< content-length: 10
+< content-type: text/plain;charset=UTF-8
+<
+redirect:/
+

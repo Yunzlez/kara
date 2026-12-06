@@ -1,0 +1,417 @@
+### 404 html
+> GET /nope
+> accept: text/html
+< 404
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/404.svg" alt="error code">
+        <h2>'<span>/nope</span>' is not something I know about 😣</h2>
+    </div>
+    
+</div>
+
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### 404 json
+> GET /nope
+> accept: application/json
+< 404
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/404.svg" alt="error code">
+        <h2>'<span>/nope</span>' is not something I know about 😣</h2>
+    </div>
+    
+</div>
+
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### 404 nested
+> GET /a/b/c/d
+> accept: text/html
+< 404
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/404.svg" alt="error code">
+        <h2>'<span>/a/b/c/d</span>' is not something I know about 😣</h2>
+    </div>
+    
+</div>
+
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### /error directly
+> GET /error
+> accept: text/html
+< 500
+< content-language: en-US
+< content-length: 1069
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/error</span>:
+            <span>Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke &quot;Object.toString()&quot; because the return value of &quot;javax.servlet.http.HttpServletRequest.getAttribute(String)&quot; is null</span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### 405 on bins collection
+> PUT /api/v1/bins
+< 405
+< allow: GET
+< content-length: 0
+<
+
+
+### 405 on bins collection DELETE
+> DELETE /api/v1/bins
+< 405
+< allow: GET
+< content-length: 0
+<
+
+
+### HEAD on bins collection
+> HEAD /api/v1/bins
+< 200
+< content-length: 2
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### OPTIONS on bins collection (cors preflight)
+> OPTIONS /api/v1/bins
+> access-control-request-method: GET
+> origin: http://example.org
+< 200
+< access-control-allow-methods: GET
+< access-control-allow-origin: *
+< access-control-max-age: 1800
+< allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### GET with Origin header (cors)
+> GET /api/v1/bins
+> origin: http://example.org
+< 200
+< access-control-allow-origin: *
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+[ ]
+
+### trailing slash on collection
+> GET /api/v1/bins/
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+[ ]
+
+### trailing slash on legacy create
+> GET /bin/create/
+< 302
+< content-language: en-US
+< content-length: 0
+< location: http://localhost:<PORT>/bin/<UUID-1>/log
+<
+
+
+### trailing slash on home
+> GET //
+< 200
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body>
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/Kara-light.svg">
+        <h2>Create a bin</h2>
+        <div class="ui huge primary button" id="createbin">Create <i class="right arrow icon"></i></div>
+    </div>
+</div>
+<div class="footer-container">
+    <a href="https://github.com/Yunzlez/kara" class="github-link">
+        <img src="/img/github.svg">
+    </a>
+    <span class="version">v1.4.3</span>
+</div>
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### extension suffix
+> GET /api/v1/bins.json
+< 404
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/404.svg" alt="error code">
+        <h2>'<span>/api/v1/bins.json</span>' is not something I know about 😣</h2>
+    </div>
+    
+</div>
+
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### matrix style param
+> GET /api/v1/bins;x=1
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+[ {
+  "binName" : "<UUID-1>",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  }
+} ]
+
+### encoded slash in bin name
+> GET /bin/a%2Fb
+< 400
+< content-language: en
+< content-length: 435
+< content-type: text/html;charset=utf-8
+<
+<!doctype html><html lang="en"><head><title>HTTP Status 400 – Bad Request</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 400 – Bad Request</h1></body></html>
+
+### very long path segment
+> GET /bin/<300 x 'x'>
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "No bin with that name exists"
+}
+
+### double dots
+> GET /bin/../api/v1/bins
+< 404
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/404.svg" alt="error code">
+        <h2>'<span>/bin/../api/v1/bins</span>' is not something I know about 😣</h2>
+    </div>
+    
+</div>
+
+</body>
+<script
+        src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+<script src="/js/semantic.min.js"></script>
+<script src="/js/main.js"></script>
+</html>
+
+### legacy create with POST
+> POST /bin/create
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "No bin with that name exists"
+}
+
+### swagger trailing slash
+> GET /api/v1/swagger/
+< 200
+< content-language: en-US
+< content-type: text/html;charset=UTF-8
+< transfer-encoding: chunked
+<
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KARA API</title>
+    <!-- needed for adaptive design -->
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700" rel="stylesheet">
+
+    <!--
+    ReDoc doesn't change outer page styles
+    -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<redoc spec-url='/openapi.yml'></redoc>
+<script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"> </script>
+</body>
+</html>
+

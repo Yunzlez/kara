@@ -1,0 +1,239 @@
+### settings before
+> GET /api/v1/bins/<UUID-1>/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : null,
+  "mimeType" : null,
+  "body" : null,
+  "headers" : { },
+  "customName" : "<UUID-1>",
+  "config" : {
+    "isPermanent" : false
+  },
+  "permanent" : false
+}
+
+### set reply
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"code":201,"mimeType":"text/xml","body":"<ok/>","headers":{"X-Reply":"yes","Content-Type":"ignored"}}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### settings after
+> GET /api/v1/bins/<UUID-1>/settings
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : 201,
+  "mimeType" : "text/xml",
+  "body" : "<ok/>",
+  "headers" : {
+    "X-Reply" : "yes",
+    "Content-Type" : "ignored"
+  },
+  "customName" : "<UUID-1>",
+  "config" : {
+    "isPermanent" : false
+  },
+  "permanent" : false
+}
+
+### request gets custom reply
+> POST /bin/<UUID-1>
+> content-type: text/plain
+> body: hi
+< 201
+< content-length: 5
+< content-type: ignored
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+< x-reply: yes
+<
+<ok/>
+
+### request gets custom reply (api route)
+> GET /api/v1/bins/<UUID-1>
+< 201
+< content-length: 5
+< content-type: ignored
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+< x-reply: yes
+<
+<ok/>
+
+### reply with unicode body (content-length in bytes)
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"code":200,"mimeType":"text/plain","body":"héllo €"}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### request gets unicode reply
+> GET /bin/<UUID-1>
+< 200
+< content-length: 10
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+héllo €
+
+### reply with unusual status
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"code":418,"mimeType":"text/plain","body":"teapot"}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### request gets 418
+> GET /bin/<UUID-1>
+< 418
+< content-length: 6
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+teapot
+
+### reply with 204
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"code":204}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### request gets 204
+> GET /bin/<UUID-1>
+< 204
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### invalid status code
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"code":999}
+< 405
+< allow: GET
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### settings with unknown json field
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {"nonsense":1}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### settings with malformed json
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: application/json
+> body: {not json
+< 405
+< allow: GET
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### settings with wrong content type
+> PUT /api/v1/bins/<UUID-1>/settings
+> content-type: text/plain
+> body: x
+< 405
+< accept: application/json, application/x-jackson-smile, application/*+json
+< allow: GET
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### settings for unknown bin
+> GET /api/v1/bins/unknown/settings
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "Could not find bin with name unknown"
+}
+
+### db: replies (code is stored as the HttpStatus ordinal)
+sql: select id, code, mime_type, body, custom from reply order by id
+id | code | mime_type | body | custom
+1 | 5 | text/xml | <ok/> | true
+2 | 4 | text/plain | héllo € | true
+3 | 43 | text/plain | teapot | true
+4 | 8 | text/plain |  | true
+5 | 4 | text/plain |  | true
+(5 rows)
+
+### db: reply headers
+sql: select reply_id, headers_key, headers from reply_headers order by reply_id, headers_key
+reply_id | headers_key | headers
+1 | Content-Type | ignored
+1 | X-Reply | yes
+(2 rows)
+

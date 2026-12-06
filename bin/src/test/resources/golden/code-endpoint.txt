@@ -1,0 +1,174 @@
+### GET /code/200
+> GET /code/200
+< 200
+< content-length: 0
+<
+
+
+### GET /code/201
+> GET /code/201
+< 201
+< content-length: 0
+<
+
+
+### GET /code/204
+> GET /code/204
+< 204
+<
+
+
+### GET /code/301
+> GET /code/301
+< 301
+< content-length: 0
+<
+
+
+### GET /code/302
+> GET /code/302
+< 302
+< content-length: 0
+<
+
+
+### GET /code/400
+> GET /code/400
+< 400
+< content-length: 0
+<
+
+
+### GET /code/404
+> GET /code/404
+< 404
+< content-length: 0
+<
+
+
+### GET /code/418
+> GET /code/418
+< 418
+< content-length: 0
+<
+
+
+### GET /code/500
+> GET /code/500
+< 500
+< content-length: 0
+<
+
+
+### GET /code/503
+> GET /code/503
+< 503
+< content-length: 0
+<
+
+
+### GET /code/999
+> GET /code/999
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+<
+{
+  "code" : "404",
+  "message" : "Could not find this status code, Here's a 404 instead"
+}
+
+### GET /code/99
+> GET /code/99
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+<
+{
+  "code" : "404",
+  "message" : "Could not find this status code, Here's a 404 instead"
+}
+
+### GET /code/abc
+> GET /code/abc
+< 400
+< content-language: en-US
+< content-length: 843
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/code/abc</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### POST with body
+> POST /code/202
+> content-type: text/plain
+> body: echoed body
+< 202
+< content-length: 11
+< content-type: text/plain;charset=UTF-8
+<
+echoed body
+
+### PUT with json body (api route)
+> PUT /api/v1/code/203
+> content-type: application/json
+> body: {"a":1}
+< 203
+< content-length: 7
+< content-type: text/plain;charset=UTF-8
+<
+{"a":1}
+
+### DELETE
+> DELETE /code/205
+< 205
+< content-length: 0
+<
+
+
+### PATCH
+> PATCH /code/206
+> content-type: text/plain
+> body: p
+< 206
+< content-length: 1
+< content-type: text/plain;charset=UTF-8
+<
+p
+
+### invalid code with body
+> POST /code/999
+> content-type: text/plain
+> body: x
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+<
+{
+  "code" : "404",
+  "message" : "Could not find this status code, Here's a 404 instead"
+}
+

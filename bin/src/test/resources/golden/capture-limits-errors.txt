@@ -1,0 +1,288 @@
+### unknown bin GET
+> GET /bin/<UUID-1>
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "No bin with that name exists"
+}
+
+### unknown bin POST on api route
+> POST /api/v1/bins/does-not-exist
+> body: x
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "No bin with that name exists"
+}
+
+### body at the limit
+> POST /bin/<UUID-2>
+> content-type: text/plain
+> body: <100000 x 'a'>
+< 200
+< content-length: 171
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "100000",
+    "host" : "localhost:<PORT>",
+    "content-type" : "text/plain",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### body over the limit
+> POST /bin/<UUID-2>
+> content-type: text/plain
+> body: <100001 x 'a'>
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "Body length is capped to 100000 bytes"
+}
+
+### fill 0
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### fill 1
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### fill 2
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### fill 3
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### fill 4
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### fill 5
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### fill 6
+> GET /bin/<UUID-2>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### over max request count
+> GET /bin/<UUID-2>
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "You reached the limit for this bin. Bins have a limit of 8 requests."
+}
+
+### db: bin after limit
+sql: select name, request_count from bin order by id
+name | request_count
+<UUID-2> | 8
+(1 rows)
+
+### make permanent
+> PUT /api/v1/bins/<UUID-3>/settings
+> content-type: application/json
+> body: {"permanent":true}
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-3>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### permanent fill 0
+> GET /bin/<UUID-3>
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### permanent fill 1
+> GET /bin/<UUID-3>
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### permanent fill 2
+> GET /bin/<UUID-3>
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### permanent fill 3
+> GET /bin/<UUID-3>
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### permanent fill 4
+> GET /bin/<UUID-3>
+< 200
+< content-length: 0
+< content-type: text/plain
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+

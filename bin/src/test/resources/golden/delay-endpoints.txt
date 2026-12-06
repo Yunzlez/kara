@@ -1,0 +1,134 @@
+### delay 10ms
+> GET /delay/10
+< 204
+<
+
+
+### delay 0
+> GET /delay/0
+< 204
+<
+
+
+### delay negative
+> GET /delay/-5
+< 204
+<
+
+
+### delay too long
+> GET /delay/9000
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+<
+{
+  "code" : "400",
+  "message" : "Max delay is 8000ms"
+}
+
+### delay api route POST
+> POST /api/v1/delay/10
+< 204
+<
+
+
+### delay non numeric
+> GET /delay/abc
+< 400
+< content-language: en-US
+< content-length: 844
+< content-type: text/html;charset=UTF-8
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/delay/abc</span>:
+            <span></span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### bin delayed
+> GET /bin/<UUID-1>/delay/10
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### bin delayed (api route)
+> POST /api/v1/bins/<UUID-1>/delay/10
+> content-type: text/plain
+> body: x
+< 200
+< content-length: 166
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "1",
+    "host" : "localhost:<PORT>",
+    "content-type" : "text/plain",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### bin delay too long
+> GET /bin/<UUID-1>/delay/9000
+< 400
+< content-length: 19
+< content-type: text/plain;charset=UTF-8
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+Max delay is 8000ms
+
+### bin delay unknown bin
+> GET /bin/unknown/delay/10
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "No bin with that name exists"
+}
+

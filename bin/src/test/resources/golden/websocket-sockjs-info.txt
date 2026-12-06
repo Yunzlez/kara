@@ -1,0 +1,17 @@
+### sockjs info
+> GET /requestws/info
+< 200
+< cache-control: no-store, no-cache, must-revalidate, max-age=0
+< content-length: <N>
+< content-type: application/json;charset=UTF-8
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "entropy" : <N>,
+  "origins" : [ "*:*" ],
+  "cookie_needed" : true,
+  "websocket" : true
+}
+

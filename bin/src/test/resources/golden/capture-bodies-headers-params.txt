@@ -1,0 +1,331 @@
+### empty post
+> POST /bin/<UUID-1>
+< 200
+< content-length: 138
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### latin1 representable unicode body
+> POST /bin/<UUID-1>
+> content-type: text/plain; charset=utf-8
+> body: héllo wörld €
+< 200
+< content-length: 182
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "17",
+    "host" : "localhost:<PORT>",
+    "content-type" : "text/plain; charset=utf-8",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### non latin1 unicode body (emoji)
+> POST /bin/<UUID-1>
+> content-type: text/plain; charset=utf-8
+> body: smile 😀
+< 405
+< allow: GET
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### non latin1 unicode body (cjk)
+> POST /bin/<UUID-1>
+> content-type: text/plain; charset=utf-8
+> body: 你好
+< 405
+< allow: GET
+< content-length: 0
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### form body
+> POST /bin/<UUID-1>
+> content-type: application/x-www-form-urlencoded
+> body: a=1&b=2
+< 200
+< content-length: 189
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "7",
+    "host" : "localhost:<PORT>",
+    "content-type" : "application/x-www-form-urlencoded",
+    "user-agent" : "kara-characterization"
+  }
+}
+
+### cookie header is dropped
+> GET /bin/<UUID-1>
+> cookie: session=secret; other=1
+> x-keep: yes
+< 200
+< content-length: 153
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "user-agent" : "kara-characterization",
+    "x-keep" : "yes"
+  }
+}
+
+### repeated query key and encoded values
+> GET /bin/<UUID-1>?x=1&x=2&y=a%20b&z=
+< 500
+< content-language: en-US
+< content-length: 998
+< content-type: text/html;charset=UTF-8
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/<UUID-1></span>:
+            <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### query param without value
+> GET /bin/<UUID-1>?flag
+< 500
+< content-language: en-US
+< content-length: 998
+< content-type: text/html;charset=UTF-8
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>KARA</title>
+    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+</head>
+<body id="darkbody">
+<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
+    
+    <div class="ui text container vcenter">
+        <img class="ui header" src="/img/500.svg" alt="error code">
+        <h2>That wasn't supposed to happen...</h2>
+    </div>
+</div>
+<div class="ui center aligned inverted segment">
+    <div class="ui inverted accordion">
+        <div class="title">
+            <i class="dropdown icon"></i>
+            Error handling request to <span>/bin/<UUID-1></span>:
+            <span>Request processing failed; nested exception is java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1</span>
+        </div>
+        <div class="content stacktrace">
+            
+
+### duplicate and mixed case headers
+> GET /bin/<UUID-1>
+> accept: text/html,application/json;q=0.9
+> x-mixed-case: Value
+< 200
+< content-length: 205
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "OK",
+  "mimeType" : "application/json",
+  "headers" : {
+    "content-length" : "0",
+    "host" : "localhost:<PORT>",
+    "accept" : "text/html,application/json;q=0.9",
+    "user-agent" : "kara-characterization",
+    "x-mixed-case" : "Value"
+  }
+}
+
+### logs
+> GET /api/v1/bins/<UUID-1>/logs?limit=100
+< 200
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "<UUID-1>",
+  "requestCounts" : {
+    "total" : 5,
+    "counts" : {
+      "POST" : 3,
+      "GET" : 2
+    }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/<UUID-1>",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/<UUID-1>"
+  },
+  "page" : 0,
+  "limit" : 100,
+  "totalPages" : 1,
+  "totalBodySize" : "20.0B",
+  "requests" : [ {
+    "id" : 1,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : { },
+    "mqtt" : false
+  }, {
+    "id" : 2,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "héllo wörld €",
+    "headers" : {
+      "content-length" : "17",
+      "host" : "localhost:<PORT>",
+      "content-type" : "text/plain; charset=utf-8",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : { },
+    "mqtt" : false
+  }, {
+    "id" : 3,
+    "method" : "POST",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "a=1&b=2",
+    "headers" : {
+      "content-length" : "7",
+      "host" : "localhost:<PORT>",
+      "content-type" : "application/x-www-form-urlencoded",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : { },
+    "mqtt" : false
+  }, {
+    "id" : 4,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "x-keep" : "yes",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : { },
+    "mqtt" : false
+  }, {
+    "id" : 5,
+    "method" : "GET",
+    "requestTime" : "<TIMESTAMP>",
+    "body" : "",
+    "headers" : {
+      "content-length" : "0",
+      "host" : "localhost:<PORT>",
+      "x-mixed-case" : "Value",
+      "accept" : "text/html,application/json;q=0.9",
+      "user-agent" : "kara-characterization"
+    },
+    "protocol" : "HTTP/1.1",
+    "queryParams" : { },
+    "mqtt" : false
+  } ]
+}
+
+### db: requests
+sql: select id, method, protocol, body, mqtt from request order by id
+id | method | protocol | body | mqtt
+1 | 2 | HTTP/1.1 |  | false
+2 | 2 | HTTP/1.1 | héllo wörld € | false
+3 | 2 | HTTP/1.1 | a=1&b=2 | false
+4 | 0 | HTTP/1.1 |  | false
+5 | 0 | HTTP/1.1 |  | false
+(5 rows)
+
+### db: headers
+sql: select request_id, headers_key, headers from request_headers where headers_key not in ('host','user-agent','content-length') order by request_id, headers_key
+request_id | headers_key | headers
+2 | content-type | text/plain; charset=utf-8
+3 | content-type | application/x-www-form-urlencoded
+4 | x-keep | yes
+5 | accept | text/html,application/json;q=0.9
+5 | x-mixed-case | Value
+(5 rows)
+
+### db: query params
+sql: select request_id, query_params_key, query_params from request_query_params order by request_id, query_params_key
+request_id | query_params_key | query_params
+(0 rows)
+
