@@ -172,3 +172,42 @@ input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
     -webkit-appearance: none;
 }
+/* Request log accordion: the title/content elements sit inside a wrapper div, and Fomantic UI only styles
+   direct children of .accordion (pointer cursor, padding, borders); Semantic UI 2.2 styled all descendants. */
+.ui.accordion .title {
+    cursor: pointer;
+}
+
+.ui.styled.accordion .title {
+    margin: 0;
+    padding: .75em 1em;
+    color: rgba(0, 0, 0, .4);
+    font-weight: 700;
+    border-top: 1px solid rgba(34, 36, 38, .15);
+    transition: background .1s ease, color .1s ease;
+}
+
+.ui.styled.accordion .title:hover {
+    background: 0 0;
+    color: rgba(0, 0, 0, .87);
+}
+
+.ui.styled.accordion .active.title {
+    background: 0 0;
+    color: rgba(0, 0, 0, .95);
+}
+
+.ui.styled.accordion > div:first-child > .title {
+    border-top: none;
+}
+
+.ui.styled.accordion .content {
+    margin: 0;
+    padding: .5em 1em 1.5em;
+}
+
+/* Inputs wrapped in an .inline.field inside .ui.input: Fomantic UI only sizes direct children, Semantic UI 2.2 sized all descendants. */
+.ui.input .field > input {
+    flex: 1 0 auto;
+    width: auto;
+}

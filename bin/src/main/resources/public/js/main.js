@@ -5,19 +5,28 @@ $("#createbin").click(function () {
     window.location.href = "/bin/create";
 });
 
+// These navigate relative to the current path. They must not use the full href: with a query string (e.g. /log?page=1)
+// the suffix would end up inside the query value ("page=1/settings") and the server answers with an error.
+function currentPath() {
+    return window.location.pathname.replace(/\/+$/, "");
+}
+
+function parentPath() {
+    var path = currentPath();
+    return path.substr(0, path.lastIndexOf("/"));
+}
+
 $("#settingsbtn").click(function () {
-    window.location.href += "/settings";
+    window.location.href = currentPath() + "/settings";
 });
 
 $("#canceledit").click(function () {
-    var loc = window.location.href;
-    window.location.href = window.location.href.substr(0, loc.lastIndexOf("/"));
+    window.location.href = parentPath();
 });
 
 $("#emptybtn").click(function () {
     if(window.confirm("Are you sure you want to clear this bin?")){
-        var loc = window.location.href;
-        window.location.href = window.location.href.substr(0, loc.lastIndexOf("/")) + "/delete";
+        window.location.href = parentPath() + "/delete";
     }
 });
 
@@ -63,7 +72,7 @@ $(document).ready(function () {
 
     //hljs.initHighlightingOnLoad();
     $('pre code').each(function(i, block) {
-        hljs.highlightBlock(block);
+        hljs.highlightElement(block);
     });
 });
 
