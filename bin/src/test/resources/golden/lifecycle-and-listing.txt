@@ -134,50 +134,17 @@
 
 ### list bins negative page
 > GET /api/v1/bins?page=-1
-< 500
-< content-language: en-US
-< content-type: text/html;charset=UTF-8
+< 400
+< content-type: application/json
 < transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
 <
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8"/>
-    <title>KARA</title>
-    <link rel="stylesheet" type="text/css" href="/css/semantic.min.css"/>
-    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
-</head>
-<body id="darkbody">
-<div class="ui inverted vertical masthead center aligned segment fullscreendiv">
-    
-    <div class="ui text container vcenter">
-        <img class="ui header" src="/img/500.svg" alt="error code">
-        <h2>That wasn't supposed to happen...</h2>
-    </div>
-</div>
-<div class="ui center aligned inverted segment">
-    <div class="ui inverted accordion">
-        <div class="title">
-            <i class="dropdown icon"></i>
-            Error handling request to <span>/api/v1/bins</span>:
-            <span>Request processing failed: java.lang.IllegalArgumentException: Page index must not be less than zero</span>
-        </div>
-        <div class="content stacktrace">
-            <p>jakarta.servlet.ServletException: Request processing failed: java.lang.IllegalArgumentException: Page index must not be less than zero<br />&lt;stack frames elided&gt;</p>
-        </div>
-    </div>
-</div>
-</body>
-<script
-        src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-        crossorigin="anonymous"></script>
-<script src="/js/semantic.min.js"></script>
-<script src="/js/main.js"></script>
-</html>
+{
+  "code" : "400",
+  "message" : "The page and limit parameters must not be negative"
+}
 
 ### list bins non numeric page
 > GET /api/v1/bins?page=abc
@@ -225,6 +192,20 @@
 <script src="/js/semantic.min.js"></script>
 <script src="/js/main.js"></script>
 </html>
+
+### list bins negative limit
+> GET /api/v1/bins?limit=-1
+< 400
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "400",
+  "message" : "The page and limit parameters must not be negative"
+}
 
 ### db: bins
 sql: select id, request_count from bin order by id

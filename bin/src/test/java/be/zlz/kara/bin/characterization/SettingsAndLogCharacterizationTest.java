@@ -22,6 +22,7 @@ class SettingsAndLogCharacterizationTest extends CharacterizationBase {
         t.call("list bins page beyond the end", "GET", "/api/v1/bins?page=9");
         t.call("list bins negative page", "GET", "/api/v1/bins?page=-1");
         t.call("list bins non numeric page", "GET", "/api/v1/bins?page=abc");
+        t.call("list bins negative limit", "GET", "/api/v1/bins?limit=-1");
         t.section("db: bins", dump("select id, request_count from bin order by id"));
         t.section("db: bin_config", dump("select bin_id, config_key, config from bin_config order by bin_id, config_key"));
         t.section("db: request_metric", dump("select id, bin_id from request_metric order by id"));
@@ -43,6 +44,9 @@ class SettingsAndLogCharacterizationTest extends CharacterizationBase {
         t.call("legacy log, accept html", "GET", "/bin/" + bin + "/log", Map.of("Accept", "text/html"), null);
         t.call("legacy log, browser accept", "GET", "/bin/" + bin + "/log", Map.of("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"), null);
         t.call("legacy log, no accept header", "GET", "/bin/" + bin + "/log");
+        t.call("legacy log html, page value that is not a number", "GET", "/bin/" + bin + "/log?page=1/settings", Map.of("Accept", "text/html"), null);
+        t.call("legacy log html, negative page", "GET", "/bin/" + bin + "/log?page=-1", Map.of("Accept", "text/html"), null);
+        t.call("api logs negative limit", "GET", "/api/v1/bins/" + bin + "/logs?limit=-1");
         t.call("legacy log, accept xml", "GET", "/bin/" + bin + "/log", Map.of("Accept", "application/xml"), null);
         t.call("unknown bin log json", "GET", "/api/v1/bins/unknown/logs");
         t.call("unknown bin log html", "GET", "/bin/unknown/log", Map.of("Accept", "text/html"), null);

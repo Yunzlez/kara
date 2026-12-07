@@ -92,10 +92,10 @@
 > GET /js/main.js
 < 200
 < accept-ranges: bytes
-< content-length: 25319
+< content-length: 25598
 < content-type: text/javascript
 <
-<opaque body: 25319 bytes, sha256=a934f13ba084af2a39bdf1d0300b8497e95481f6a3d4537d4e3630c7c09b10ec>
+<opaque body: 25598 bytes, sha256=ce49d413709633f93ffee91b383e7f6e62129d7e0a6e4c225dce82f6aed8aad1>
 
 ### websockets.js
 > GET /js/websockets.js

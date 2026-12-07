@@ -63,4 +63,5 @@
 - Behaviour kept as in 1.5.0: JSON output, trailing slash matching, lower case header names, no CHECK constraints, add-only `ddl-auto=update`, MQTT and Flyway (see bin/src/test/resources/golden/ACCEPTED-DIFFERENCES.md for the few HTTP-level differences: `Content-Length` instead of chunked, relative `Location` on redirects, no `Vary` header on non-CORS requests)
 - Settings page: the Add/Remove header buttons now work on bins that already have headers (Add did nothing, and new rows could overwrite an existing one)
 - Eclipse Paho MQTT client stays at 1.2.5, the latest release
-
+- A negative `page` or `limit` parameter now gives a 400 instead of a 500
+- Frontend: the settings, cancel and empty buttons no longer append to the query string (`/log?page=1` + settings gave `/log?page=1/settings`, an error)
