@@ -98,13 +98,13 @@
 > GET /js/main.js
 < 200
 < accept-ranges: bytes
-< content-length: 24943
+< content-length: 25222
 < content-type: text/javascript
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
 <
-<opaque body: 24943 bytes, sha256=0f0d6201d600e819180d145a91d5da89b491ae3eb406ae8cfeccdd7c68de7688>
+<opaque body: 25222 bytes, sha256=718c4fbdf2d4f79c238fcf18af4a0b74a710528afc091f38b12a3f3bbf7e054d>
 
 ### websockets.js
 > GET /js/websockets.js
