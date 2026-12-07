@@ -130,9 +130,7 @@
                         </div>
                     </div>
                 </div>
-                <div>
-                    
-                </div>
+                
                 <div class="ui button green" id="addHeader">
                     <i class="icon plus"></i>
                     Add
@@ -264,9 +262,7 @@
                         </div>
                     </div>
                 </div>
-                <div>
-                    
-                </div>
+                
                 <div class="ui button green" id="addHeader">
                     <i class="icon plus"></i>
                     Add
@@ -367,7 +363,7 @@
 < 302
 < content-language: en-US
 < content-length: 0
-< location: http://localhost:<PORT>/bin/<UUID-1>/log
+< location: /bin/<UUID-1>/log
 <
 
 
@@ -437,7 +433,7 @@ form body
 < 302
 < content-language: en-US
 < content-length: 0
-< location: http://localhost:<PORT>/bin/renamed-by-form/log
+< location: /bin/renamed-by-form/log
 <
 
 

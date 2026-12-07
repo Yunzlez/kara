@@ -1,11 +1,13 @@
 package be.zlz.kara.bin.dto;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import be.zlz.kara.bin.domain.Bin;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+@JsonPropertyOrder({"code", "mimeType", "body", "headers", "cookies", "customName", "config", "permanent"}) // Jackson 3 no longer orders properties like fields; keep the output of earlier versions
 public class BinSettingsDto {
     private Integer code;
 

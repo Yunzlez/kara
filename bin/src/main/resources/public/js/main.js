@@ -96,21 +96,30 @@ $('.message .close')
     });
 
 var body = $('body');
-var headerEntry = $('.header-entry')
-let curr = 0;
+// Rows are cloned from the first header row, and after every add/remove the rows are renumbered 0..n-1 so the
+// submitted headerNames[i]/headerValues[i] lists have no gaps and new rows never overwrite an existing header.
+var headerEntry = $('.header-entry').first();
+
+function renumberHeaders() {
+    $('.header-entry').each(function (i) {
+        var fields = $(this).find('input');
+        fields[0].setAttribute('id', 'headerNames' + i);
+        fields[0].setAttribute('name', 'headerNames[' + i + ']');
+        fields[1].setAttribute('id', 'headerValues' + i);
+        fields[1].setAttribute('name', 'headerValues[' + i + ']');
+    });
+}
+
 $('#addHeader').click(() => {
     let newEntry = headerEntry.clone()
-    let fields = newEntry.find('input')
-    console.log(fields)
-    fields[0].setAttribute('id', 'headerNames' + ++curr)
-    fields[0].setAttribute('name', 'headerNames[' + curr + ']')
-    fields[1].setAttribute('id', 'headerValues' + curr)
-    fields[1].setAttribute('name', 'headerValues[' + curr + ']')
+    newEntry.find('input').val('')
     newEntry.appendTo('.header-entries')
+    renumberHeaders();
 })
 
 body.on('click','.remove-header', function () {
-    $(this).parent().parent().remove();
+    $(this).closest('.header-entry').remove();
+    renumberHeaders();
 });
 
 var code_defs = [

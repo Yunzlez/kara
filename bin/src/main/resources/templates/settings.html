@@ -77,7 +77,7 @@
                         </div>
                     </div>
                 </div>
-                <div th:else>
+                <div th:unless="${reply.headers == null || reply.headers.isEmpty()}" class="header-entries">
                     <div th:each="entry,stats : *{headers}" class="field header-entry">
                         <div class="three fields">
                             <div class="field">

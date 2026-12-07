@@ -5,9 +5,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -42,9 +39,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -79,9 +73,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -236,6 +227,7 @@
 ### HEAD on bins collection
 > HEAD /api/v1/bins
 < 200
+< content-length: 2
 < content-type: application/json
 < vary: Origin
 < vary: Access-Control-Request-Method
@@ -264,8 +256,8 @@
 > origin: http://example.org
 < 200
 < access-control-allow-origin: *
+< content-length: 2
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -275,8 +267,8 @@
 ### trailing slash on collection
 > GET /api/v1/bins/
 < 200
+< content-length: 2
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -288,7 +280,7 @@
 < 302
 < content-language: en-US
 < content-length: 0
-< location: http://localhost:<PORT>/bin/<UUID-1>/log
+< location: /bin/<UUID-1>/log
 <
 
 
@@ -298,9 +290,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -334,9 +323,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">
@@ -367,8 +353,8 @@
 ### matrix style param
 > GET /api/v1/bins;x=1
 < 200
+< content-length: 92
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -410,9 +396,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">

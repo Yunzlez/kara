@@ -1,8 +1,8 @@
 ### empty size
 > GET /api/v1/bins/<UUID-1>/logs
 < 200
+< content-length: 321
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -50,8 +50,8 @@
 ### size after 2000 bytes
 > GET /api/v1/bins/<UUID-1>/logs
 < 200
+< content-length: 2589
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers

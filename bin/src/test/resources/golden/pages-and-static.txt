@@ -26,7 +26,7 @@
     <a href="https://github.com/Yunzlez/kara" class="github-link">
         <img src="/img/github.svg">
     </a>
-    <span class="version">v1.5.0</span>
+    <span class="version">v1.6.0</span>
 </div>
 </body>
 <script
@@ -76,9 +76,6 @@
 < accept-ranges: bytes
 < content-length: 8681
 < content-type: application/octet-stream
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 8681 bytes, sha256=f4668c5b92c9a3eb56019e842b0151aae899b1b1b90989bac3f65a1103af7e2f>
 
@@ -88,9 +85,6 @@
 < accept-ranges: bytes
 < content-length: 3333
 < content-type: text/css
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 3333 bytes, sha256=d0ce47564e995d24dc53c7d1a64e31a944f47e645c1a64d38d9d3528ed8e1c4e>
 
@@ -98,13 +92,10 @@
 > GET /js/main.js
 < 200
 < accept-ranges: bytes
-< content-length: 25222
+< content-length: 25598
 < content-type: text/javascript
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
-<opaque body: 25222 bytes, sha256=718c4fbdf2d4f79c238fcf18af4a0b74a710528afc091f38b12a3f3bbf7e054d>
+<opaque body: 25598 bytes, sha256=ce49d413709633f93ffee91b383e7f6e62129d7e0a6e4c225dce82f6aed8aad1>
 
 ### websockets.js
 > GET /js/websockets.js
@@ -112,9 +103,6 @@
 < accept-ranges: bytes
 < content-length: 2486
 < content-type: text/javascript
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 2486 bytes, sha256=120085abc4bff5cd8c49e0fd3250ddd79aa6cd23274346fb2fccf87edebf9c72>
 
@@ -124,9 +112,6 @@
 < accept-ranges: bytes
 < content-length: 279678
 < content-type: image/x-icon
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <opaque body: 617185 bytes, sha256=24affc92ad3f20e585bd6a54e3899677d3389308bbe737c0cc61349e7e17da9f>
 
@@ -137,9 +122,6 @@
 < content-language: en-US
 < content-type: text/html;charset=UTF-8
 < transfer-encoding: chunked
-< vary: Origin
-< vary: Access-Control-Request-Method
-< vary: Access-Control-Request-Headers
 <
 <!DOCTYPE html>
 <html lang="en">

@@ -11,7 +11,7 @@ must not change by accident.
 * Each scenario sends HTTP requests (plain JDK `HttpClient`, so the tests do not depend on Spring/Boot versions), and
   records the status, headers and body of every response, plus raw database dumps and the resulting schema.
 * Run-specific values (port, UUIDs, timestamps) are normalised and the transcript is compared with the checked-in file in
-  `src/test/resources/golden/`. The golden files were recorded on **1.4.3** (Spring Boot 2.6.1), before any upgrade.
+  `src/test/resources/golden/`. The golden files were recorded on **1.4.3** (Spring Boot 2.6.1), before any upgrade, and re-recorded for 1.6.0 (see ACCEPTED-DIFFERENCES.md).
 * Areas covered: capturing requests (all methods, both routes, bodies, headers, query params, limits, MQTT storage),
   bin settings / custom replies / rename / permanent / clear, JSON + HTML log views and paging, static pages, `/code` and
   `/delay`, error pages and routing edge cases (trailing slash, suffixes, CORS), STOMP websocket broadcast, the database

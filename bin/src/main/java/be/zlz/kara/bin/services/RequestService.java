@@ -80,6 +80,10 @@ public class RequestService {
 
         request.setBin(bin);
 
+        // Tomcat 10 reported header names in lower case, Tomcat 11 reports them as the client sent them; keep storing lower case
+        Map<String, String> lowerCaseHeaders = new java.util.LinkedHashMap<>();
+        headers.forEach((name, value) -> lowerCaseHeaders.put(name.toLowerCase(java.util.Locale.ROOT), value));
+        headers = lowerCaseHeaders;
         request.setHeaders(headers);
         headers.remove("cookie"); //Cookie header is useless and breaks localhost because no dev app ever clears cookies and the header is a bazillion chars
 
@@ -203,7 +207,19 @@ public class RequestService {
         jsonReply = reply.getBody();
 
         if (reply.isCustom()) {
-            reply.getHeaders().forEach(httpHeaders::add);
+            reply.getHeaders().forEach((name, value) -> {
+                if (name.equalsIgnoreCase("content-type")) {
+                    // A Content-Type given as a custom header overrides the mime type (the servlet container used to let the
+                    // last one win). A value that is not a valid media type can no longer be sent, so it is ignored.
+                    try {
+                        httpHeaders.setContentType(MediaType.parseMediaType(value));
+                    } catch (org.springframework.http.InvalidMediaTypeException e) {
+                        logger.debug("Ignoring invalid custom content-type " + value);
+                    }
+                } else if (!name.equalsIgnoreCase("content-length")) {
+                    httpHeaders.add(name, value);
+                }
+            });
         }
 
         //calculate the content-length. java string is UTF-16 so convert to UTF8 and count

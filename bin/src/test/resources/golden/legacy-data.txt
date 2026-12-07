@@ -1,8 +1,8 @@
 ### legacy bin logs
 > GET /api/v1/bins/legacy-bin/logs?limit=50
 < 200
+< content-length: 1676
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -141,8 +141,8 @@
 ### legacy bin requests
 > GET /api/v1/bins/legacy-bin/requests?limit=50
 < 200
+< content-length: 1198
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -804,8 +804,8 @@
 ### list bins
 > GET /api/v1/bins
 < 200
+< content-length: 410
 < content-type: application/json
-< transfer-encoding: chunked
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers

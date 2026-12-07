@@ -62,7 +62,7 @@
 > body: hi
 < 201
 < content-length: 5
-< content-type: ignored
+< content-type: text/xml
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
@@ -74,7 +74,7 @@
 > GET /api/v1/bins/<UUID-1>
 < 201
 < content-length: 5
-< content-type: ignored
+< content-type: text/xml
 < vary: Origin
 < vary: Access-Control-Request-Method
 < vary: Access-Control-Request-Headers
