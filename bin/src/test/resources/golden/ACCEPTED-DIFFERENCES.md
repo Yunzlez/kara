@@ -49,6 +49,12 @@ Deliberately kept the same on 1.5.0 (these would otherwise have changed with the
 Everything else (all responses, database contents, schema, stored enum ordinals, cleanup task results, websocket
 frames) is identical to 1.4.3.
 
+## Frontend update (after 1.5.0)
+
+The goldens were re-recorded after the frontend library updates (see `CHANGES.md`). The only differences are the version
+number on the home page, the script URLs / SRI hash (jQuery 3.7.1, Redoc 2.5.4, SockJS and Mustache now served from
+`/js`), and the size and hash of the static files `main.css` and `main.js` (`pages-and-static`). Server behaviour is unchanged.
+
 ## 1.6.0 (Spring Boot 4.2.0, Spring 7.1, Hibernate 7.4, Tomcat 11, Jackson 3.1, Java 21)
 
 Compared with the 1.5.0 goldens (which were re-recorded for 1.6.0; the differences below are the whole diff apart from the
