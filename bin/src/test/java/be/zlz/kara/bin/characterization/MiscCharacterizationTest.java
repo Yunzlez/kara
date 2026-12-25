@@ -1,10 +1,12 @@
 package be.zlz.kara.bin.characterization;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
 
 import java.util.Map;
 
 /** Static pages, helper endpoints (code, delay), error handling and routing edge cases. */
+@TestPropertySource(properties = "list.bins.enabled=true") // off by default, see ListBinsDisabledTest
 class MiscCharacterizationTest extends CharacterizationBase {
 
     @Test

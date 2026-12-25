@@ -211,3 +211,8 @@ input::-webkit-inner-spin-button {
     flex: 1 0 auto;
     width: auto;
 }
+
+.field-hint {
+    margin-top: 0.5em;
+    color: #767676;
+}

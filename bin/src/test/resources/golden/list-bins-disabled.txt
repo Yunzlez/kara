@@ -1,0 +1,80 @@
+### list bins
+> GET /api/v1/bins
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "Listing bins is disabled"
+}
+
+### list bins, trailing slash
+> GET /api/v1/bins/
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "Listing bins is disabled"
+}
+
+### list bins, paged
+> GET /api/v1/bins?page=0&limit=1
+< 404
+< content-type: application/json
+< transfer-encoding: chunked
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "code" : "404",
+  "message" : "Listing bins is disabled"
+}
+
+### creating a bin still works
+> POST /api/v1/bins
+< 303
+< content-length: 0
+< location: /api/v1/bins/<UUID-1>/logs
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+
+
+### a known bin can still be read
+> GET /api/v1/bins/<UUID-2>/logs
+< 200
+< content-length: 321
+< content-type: application/json
+< vary: Origin
+< vary: Access-Control-Request-Method
+< vary: Access-Control-Request-Headers
+<
+{
+  "binName" : "<UUID-2>",
+  "requestCounts" : {
+    "total" : 0,
+    "counts" : { }
+  },
+  "inbound" : {
+    "httpUrl" : "http://localhost:<PORT>/bin/<UUID-2>",
+    "mqttUrl" : null,
+    "mqttTopic" : "/bin/<UUID-2>"
+  },
+  "page" : 0,
+  "limit" : 10,
+  "totalPages" : 0,
+  "totalBodySize" : "0.0B",
+  "requests" : [ ]
+}
+

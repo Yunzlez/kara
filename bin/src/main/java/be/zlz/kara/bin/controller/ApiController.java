@@ -11,6 +11,7 @@ import be.zlz.kara.bin.services.RequestService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +32,9 @@ public class ApiController {
 
     private final Logger logger;
 
+    @Value("${list.bins.enabled}")
+    private boolean listBinsEnabled;
+
     @Autowired
     public ApiController(BinService binService, RequestService requestService) {
         logger = LoggerFactory.getLogger(ApiController.class);
@@ -41,6 +45,9 @@ public class ApiController {
     @GetMapping("/bins")
     public List<BinListDto> getBins(@RequestParam(name = "page", required = false, defaultValue = "0") Integer page,
                                     @RequestParam(name = "limit", required = false, defaultValue = "10") Integer limit) {
+        if (!listBinsEnabled) {
+            throw new ResourceNotFoundException("Listing bins is disabled");
+        }
         return binService.listBins(page, limit);
     }
 
