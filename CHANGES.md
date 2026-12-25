@@ -65,3 +65,8 @@
 - Eclipse Paho MQTT client stays at 1.2.5, the latest release
 - A negative `page` or `limit` parameter now gives a 400 instead of a 500
 - Frontend: the settings, cancel and empty buttons no longer append to the query string (`/log?page=1` + settings gave `/log?page=1/settings`, an error)
+
+# Unreleased
+- MQTT: requests are published to `/log/<bin>` again. Nothing was published in at least 1.4.0 up to 1.6.0, because the MQTT service was never handed to the request controller
+- Delays: a rejected delay request no longer raises the limit on simultaneous delays (`max.concurrent.delay`)
+- README: updated for Java 21 and 1.6.0, corrected the run command and the MQTT defaults, added Docker build instructions and the MQTT topics

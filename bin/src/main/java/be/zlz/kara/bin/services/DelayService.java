@@ -25,9 +25,11 @@ public class DelayService {
         if(realDelay > maxMs){
             throw new IllegalArgumentException("Max delay is " + maxMs + "ms");
         }
+        boolean acquired = false;
         try {
             LOG.debug("Delaying for {}ms", ms);
-            if(delaySemaphore.tryAcquire(50, TimeUnit.MILLISECONDS)){
+            acquired = delaySemaphore.tryAcquire(50, TimeUnit.MILLISECONDS);
+            if(acquired){
                 LOG.debug("Semaphore is at {} permits", delaySemaphore.availablePermits());
                 Thread.sleep(realDelay);
                 return true;
@@ -36,8 +38,11 @@ public class DelayService {
         } catch (InterruptedException e) {
             return false;
         } finally {
-            LOG.debug("Releasing semaphore!");
-            delaySemaphore.release();
+            // only give back a slot that was taken, otherwise every rejected request raises the limit by one
+            if(acquired){
+                LOG.debug("Releasing semaphore!");
+                delaySemaphore.release();
+            }
         }
     }
 }

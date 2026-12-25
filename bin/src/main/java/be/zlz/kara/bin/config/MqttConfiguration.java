@@ -79,7 +79,9 @@ public class MqttConfiguration {
 
     @Bean
     @ServiceActivator(inputChannel = "mqttInputChannel")
-    public MessageHandler handler() {
+    public MqttMessageHandlerService handler() {
+        // Keep the concrete return type: RequestController looks this bean up as an optional MqttMessageHandlerService. With
+        // MessageHandler as the declared type Spring does not find it, and requests are silently not published to MQTT.
         return new MqttMessageHandlerService();
     }
 }

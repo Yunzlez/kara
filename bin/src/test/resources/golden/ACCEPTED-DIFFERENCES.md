@@ -79,3 +79,9 @@ Deliberately kept the same on 1.6.0 (these would otherwise have changed with the
 * no `CHECK` constraints on `reply.code` / `request.method` (Hibernate 7 would add them; they would reject rows written with the Spring 5 ordinals);
 * `RequestMetric.counts` is fetched with a separate select: Hibernate 7 dropped all but one entry when it joined the collection through the circular `Bin`/`RequestMetric` relation;
 * Flyway and Spring Integration (MQTT) need their own starters on Boot 4; without them no migration ran and the MQTT handler was not wired.
+
+## After 1.6.0
+
+| Golden files | Change | Why it is acceptable |
+|---|---|---|
+| `mqtt-broker` | `published to /log/<bin>` now holds the message; it was recorded as `null` for 1.5.0 and 1.6.0 | Bug fix. Publishing was already broken in 1.4.0 and 1.4.3 (checked by running those versions against a broker), so "MQTT in/out identical" above meant identically broken. The test now asserts the message instead of only recording it. |

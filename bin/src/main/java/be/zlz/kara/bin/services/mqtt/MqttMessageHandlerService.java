@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.integration.mqtt.support.MqttHeaders;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
@@ -27,6 +28,7 @@ public class MqttMessageHandlerService implements MessageHandler {
     private static final Logger logger = LoggerFactory.getLogger(MqttMessageHandlerService.class);
 
     @Autowired
+    @Lazy //RequestController needs this service as well
     private RequestController requestController;
 
     @Autowired

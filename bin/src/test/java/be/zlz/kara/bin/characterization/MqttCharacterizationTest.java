@@ -13,6 +13,8 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
  * MQTT in and out against a real broker. Needs KARA_TEST_MQTT_URL (for example tcp://127.0.0.1:1883) in addition to
  * the database variables; skipped otherwise.
@@ -35,7 +37,10 @@ class MqttCharacterizationTest extends CharacterizationBase {
 
         // HTTP request with a body is pushed to /log/<bin>
         t.call("http request with body", "POST", "/bin/" + bin, Map.of("Content-Type", "text/plain"), "from http");
-        t.section("published to /log/<bin>", String.valueOf(published.poll(10, TimeUnit.SECONDS)));
+        String fromHttp = published.poll(10, TimeUnit.SECONDS);
+        // asserted, not only recorded: a missing message was once recorded as the expected outcome
+        assertEquals("/log/" + bin + " :: from http", fromHttp);
+        t.section("published to /log/<bin>", fromHttp);
         // a request without a body is not published
         t.call("http request without body", "GET", "/bin/" + bin);
         t.section("published for empty body (expect none)", String.valueOf(published.poll(2, TimeUnit.SECONDS)));
@@ -47,7 +52,10 @@ class MqttCharacterizationTest extends CharacterizationBase {
         MqttMessage unknown = new MqttMessage("for nobody".getBytes(StandardCharsets.UTF_8));
         unknown.setQos(1);
         client.publish("/bin/does-not-exist", unknown);
-        Thread.sleep(2500);
+        String fromMqtt = published.poll(10, TimeUnit.SECONDS);
+        assertEquals("/log/" + bin + " :: hello from mqtt", fromMqtt);
+        t.section("mqtt message published to /log/<bin>", fromMqtt);
+        t.section("anything else published (expect none)", String.valueOf(published.poll(2, TimeUnit.SECONDS)));
         client.disconnect();
         client.close();
 
