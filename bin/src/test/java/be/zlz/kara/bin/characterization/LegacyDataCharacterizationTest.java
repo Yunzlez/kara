@@ -1,6 +1,7 @@
 package be.zlz.kara.bin.characterization;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
 
 import java.util.Map;
 
@@ -9,6 +10,7 @@ import java.util.Map;
  * Spring 5's HttpMethod / HttpStatus enums; these rows are inserted by hand with those ordinals, exactly as
  * 1.4.x wrote them, and then read through the application.
  */
+@TestPropertySource(properties = "list.bins.enabled=true") // off by default, see ListBinsDisabledTest
 class LegacyDataCharacterizationTest extends CharacterizationBase {
 
     @Test

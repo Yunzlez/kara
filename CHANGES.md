@@ -65,3 +65,10 @@
 - Eclipse Paho MQTT client stays at 1.2.5, the latest release
 - A negative `page` or `limit` parameter now gives a 400 instead of a 500
 - Frontend: the settings, cancel and empty buttons no longer append to the query string (`/log?page=1` + settings gave `/log?page=1/settings`, an error)
+
+# 1.6.1
+- `GET /api/v1/bins` (list all bins) is off by default and answers 404, because knowing a name is enough to read or clear a bin. Set `list.bins.enabled=true` (or `LIST_BINS_ENABLED=true`) to turn it back on
+- Settings page: added a note that anyone who guesses a custom name can see, change and clear the bin
+- MQTT: requests are published to `/log/<bin>` again. Nothing was published in at least 1.4.0 up to 1.6.0, because the MQTT service was never handed to the request controller
+- Delays: a rejected delay request no longer raises the limit on simultaneous delays (`max.concurrent.delay`)
+- README: updated for Java 21 and 1.6.x, corrected the run command and the MQTT defaults, added Docker build instructions and the MQTT topics

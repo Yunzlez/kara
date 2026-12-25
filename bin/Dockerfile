@@ -5,7 +5,7 @@ FROM eclipse-temurin:21-jre-alpine
 #ENV DATABASE_USR="kara"
 #ENV DATABASE_PWD="kara"
 
-COPY target/kara-bin-1.6.0.jar /opt/kara.jar
+COPY target/kara-bin-1.6.1.jar /opt/kara.jar
 
 EXPOSE 3400:3400
 

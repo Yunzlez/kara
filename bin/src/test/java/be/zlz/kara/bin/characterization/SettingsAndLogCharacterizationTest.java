@@ -1,10 +1,12 @@
 package be.zlz.kara.bin.characterization;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
 
 import java.util.Map;
 
 /** Bin lifecycle, settings, custom replies, log views (JSON + HTML) and paging. */
+@TestPropertySource(properties = "list.bins.enabled=true") // off by default, see ListBinsDisabledTest
 class SettingsAndLogCharacterizationTest extends CharacterizationBase {
 
     private static final Map<String, String> JSON = Map.of("Content-Type", "application/json");

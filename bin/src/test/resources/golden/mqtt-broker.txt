@@ -21,7 +21,7 @@
 }
 
 ### published to /log/<bin>
-null
+/log/<UUID-1> :: from http
 
 ### http request without body
 > GET /bin/<UUID-1>
@@ -43,6 +43,12 @@ null
 }
 
 ### published for empty body (expect none)
+null
+
+### mqtt message published to /log/<bin>
+/log/<UUID-1> :: hello from mqtt
+
+### anything else published (expect none)
 null
 
 ### logs show the mqtt request

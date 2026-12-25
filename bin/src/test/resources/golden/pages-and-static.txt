@@ -26,7 +26,7 @@
     <a href="https://github.com/Yunzlez/kara" class="github-link">
         <img src="/img/github.svg">
     </a>
-    <span class="version">v1.6.0</span>
+    <span class="version">v1.6.1</span>
 </div>
 </body>
 <script
@@ -74,19 +74,19 @@
 > GET /openapi.yml
 < 200
 < accept-ranges: bytes
-< content-length: 8681
+< content-length: 8867
 < content-type: application/octet-stream
 <
-<opaque body: 8681 bytes, sha256=f4668c5b92c9a3eb56019e842b0151aae899b1b1b90989bac3f65a1103af7e2f>
+<opaque body: 8867 bytes, sha256=093a4dafce0172902a6bb01b803e276953cb316d005984f61989d1f9446ed9f0>
 
 ### main.css
 > GET /css/main.css
 < 200
 < accept-ranges: bytes
-< content-length: 3333
+< content-length: 3393
 < content-type: text/css
 <
-<opaque body: 3333 bytes, sha256=d0ce47564e995d24dc53c7d1a64e31a944f47e645c1a64d38d9d3528ed8e1c4e>
+<opaque body: 3393 bytes, sha256=b47a739194a0b7fac6ab6fe3af84f4a996ec615e26417b644bffd16e0ae94fe4>
 
 ### main.js
 > GET /js/main.js

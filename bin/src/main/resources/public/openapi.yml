@@ -22,6 +22,7 @@ paths:
       tags:
         - Bin Management
       summary: List all available bins
+      description: Disabled by default, only available when the server is started with list.bins.enabled=true
       parameters:
         - name: page
           in: query
@@ -44,6 +45,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/binList"
+        404:
+          description: Listing bins is disabled on this server
     post:
       tags:
         - Bin Management
